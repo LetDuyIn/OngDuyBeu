@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Website "Ông Duy bếu" - Maven WAR (Servlet + JSP + JSTL + JDBC).
+  Chạy thử bằng 1 lệnh (Cargo tự tải Tomcat 9 về thư mục target):
+      mvnw.cmd clean package cargo:run
+  Mở: http://localhost:8080/OngDuyBeu/admin
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>vn.duybeu</groupId>
+    <artifactId>OngDuyBeu</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>Ong Duy beu</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Cổng chạy server khi dùng cargo:run (có thể đổi: -Dserver.port=8081) -->
+        <server.port>8080</server.port>
+        <server.rmiPort>8205</server.rmiPort>
+        <server.ajpPort>8009</server.ajpPort>
+        <!-- Bật dev login khi chạy thử: -DdevLogin=true (để trống = đọc từ db.properties) -->
+        <devLogin></devLogin>
+        <tomcat.version>9.0.124</tomcat.version>
+    </properties>
+
+    <dependencies>
+        <!-- Servlet 3.1 / JSP 2.3 (javax.*): chạy được trên Tomcat 8.5 của XAMPP và Tomcat 9 -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>3.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet.jsp</groupId>
+            <artifactId>javax.servlet.jsp-api</artifactId>
+            <version>2.3.3</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- JSTL 1.2 -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>1.2</version>
+        </dependency>
+        <!-- Driver MySQL (tương thích MariaDB của XAMPP) -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.4.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>OngDuyBeu</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint:unchecked</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+            <!-- Cargo: tải Tomcat 9 (javax) từ Maven Central vào target/ rồi chạy WAR -->
+            <plugin>
+                <groupId>org.codehaus.cargo</groupId>
+                <artifactId>cargo-maven3-plugin</artifactId>
+                <version>1.10.30</version>
+                <configuration>
+                    <container>
+                        <containerId>tomcat9x</containerId>
+                        <artifactInstaller>
+                            <groupId>org.apache.tomcat</groupId>
+                            <artifactId>tomcat</artifactId>
+                            <version>${tomcat.version}</version>
+                            <extractDir>${java.io.tmpdir}/ongduybeu-tomcat-installs</extractDir>
+                        </artifactInstaller>
+                    </container>
+                    <configuration>
+                        <home>${java.io.tmpdir}/ongduybeu-tomcat-${server.port}</home>
+                        <properties>
+                            <cargo.servlet.port>${server.port}</cargo.servlet.port>
+                            <cargo.rmi.port>${server.rmiPort}</cargo.rmi.port>
+                            <cargo.tomcat.ajp.port>${server.ajpPort}</cargo.tomcat.ajp.port>
+                            <cargo.jvmargs>-Dfile.encoding=UTF-8 -Ddev.login.enabled=${devLogin}</cargo.jvmargs>
+                        </properties>
+                    </configuration>
+                    <deployables>
+                        <deployable>
+                            <groupId>${project.groupId}</groupId>
+                            <artifactId>${project.artifactId}</artifactId>
+                            <type>war</type>
+                            <properties>
+                                <context>/OngDuyBeu</context>
+                            </properties>
+                        </deployable>
+                    </deployables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

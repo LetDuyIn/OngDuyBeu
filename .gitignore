@@ -1,0 +1,30 @@
+# Build output
+target/
+build/
+dist/
+*.class
+*.war
+
+# Logs
+*.log
+logs/
+
+# IDE cá nhân
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+nb-configuration.xml
+
+# File cục bộ & công cụ trợ lý
+_local/
+.agents/
+.agent/
+.gemini/
+
+# OS
+Thumbs.db
+.DS_Store
