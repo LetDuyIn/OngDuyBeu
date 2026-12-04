@@ -52,14 +52,19 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
-    <!-- ===== Chặn truy cập trực tiếp từ trình duyệt vào JSP nội bộ của admin và dev ===== -->
+    <!-- ===== Trang mặc định khi mở gốc ứng dụng ===== -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ===== Chặn truy cập trực tiếp từ trình duyệt vào JSP nội bộ ===== -->
     <!-- auth-constraint rỗng chặn mọi request trực tiếp (HTTP 403), nhưng KHÔNG chặn
-         RequestDispatcher.forward() nội bộ và KHÔNG ảnh hưởng các JSP khác trong /View/ -->
+         RequestDispatcher.forward() / jsp:include nội bộ -->
     <security-constraint>
         <web-resource-collection>
-            <web-resource-name>Block Direct Access to Admin and Dev JSPs</web-resource-name>
+            <web-resource-name>Block Direct Access to Internal JSPs</web-resource-name>
             <url-pattern>/View/admin/*</url-pattern>
-            <url-pattern>/View/dev/*</url-pattern>
+            <url-pattern>/View/client/*</url-pattern>
         </web-resource-collection>
         <auth-constraint/>
     </security-constraint>

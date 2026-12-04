@@ -131,20 +131,10 @@
                             <span>Về trang chủ</span>
                         </a>
                         <div class="action-menu__divider"></div>
-                        <c:choose>
-                            <c:when test="${devLoginEnabled}">
-                                <a class="menu-item menu-item--danger" href="${ctx}/dev-logout">
-                                    <adm:icon name="log-out" size="15" />
-                                    <span>Đăng xuất</span>
-                                </a>
-                            </c:when>
-                            <c:otherwise>
-                                <a class="menu-item menu-item--danger" href="${ctx}/logout">
-                                    <adm:icon name="log-out" size="15" />
-                                    <span>Đăng xuất</span>
-                                </a>
-                            </c:otherwise>
-                        </c:choose>
+                        <a class="menu-item menu-item--danger" href="${ctx}/logout">
+                            <adm:icon name="log-out" size="15" />
+                            <span>Đăng xuất</span>
+                        </a>
                     </div>
                 </details>
             </div>

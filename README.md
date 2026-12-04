@@ -28,16 +28,9 @@ Mở **XAMPP Control Panel** và bấm **Start** ở dòng **MySQL**.
 ### Bước 2: Biên dịch và khởi chạy server (1 lệnh)
 Đảm bảo `JAVA_HOME` trỏ tới JDK 17 trở lên (trên Windows PowerShell nếu cần đặt tạm: `$env:JAVA_HOME = '<đường_dẫn_tới_JDK_17+>'`):
 
-- **Chế độ mặc định (tắt `/dev-login` — dùng khi tích hợp với trang `/login` thật của nhóm):**
-  ```powershell
-  .\mvnw.cmd clean package cargo:run
-  ```
-  Ở chế độ mặc định (`dev.login.enabled=false`), truy cập `/admin` khi chưa đăng nhập sẽ chuyển hướng sang `/login`, còn `/dev-login` và `/dev-logout` trả về `404`.
-
-- **Chế độ test phần Admin độc lập (bật tạm `/dev-login`):**
-  ```powershell
-  .\mvnw.cmd clean package cargo:run -DdevLogin=true
-  ```
+```powershell
+.\mvnw.cmd clean package cargo:run
+```
 
 - **Đổi cổng chạy nếu cổng `8080` đang bận** (ví dụ sang `8081`):
   ```powershell
@@ -48,14 +41,14 @@ Mở **XAMPP Control Panel** và bấm **Start** ở dòng **MySQL**.
 
 ---
 
-## 4. Các đường dẫn quản trị & Tài khoản test
+## 4. Các đường dẫn chính & Tài khoản test
 
 - **URL gốc:** `http://localhost:8080/OngDuyBeu`
-- **Đăng nhập giả lập (chỉ hoạt động khi chạy kèm `-DdevLogin=true`, mặc định TẮT):**
-  - Trang chọn vai trò: `/dev-login`
-  - Vào nhanh quyền Admin: `/dev-login?as=admin`
-  - Vào nhanh quyền Khách (để kiểm tra chặn `403`): `/dev-login?as=user`
-  - Đăng xuất giả lập: `/dev-logout`
+- **Khu vực Khách hàng & Xác thực:**
+  - Trang chủ / Thực đơn: `/` hoặc `/home`
+  - Đăng nhập: `/login`
+  - Đăng ký khách hàng: `/register`
+  - Đăng xuất: `/logout`
 - **Các trang Admin:**
   - Tổng quan (KPI + biểu đồ doanh thu SVG 7/30 ngày + Top 5 món + 5 đơn gần nhất): `/admin`
   - Quản lý món ăn (lọc nhanh, thêm/sửa, công tắc ẩn/hiện kèm Hoàn tác, sửa nhanh): `/admin/products`

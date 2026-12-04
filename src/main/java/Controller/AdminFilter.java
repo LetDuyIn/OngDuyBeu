@@ -3,7 +3,6 @@ package Controller;
 import Model.BEAN.UserBean;
 import Model.DAO.AdminAuthCheckDAO;
 import Model.DAO.AdminSchemaSupport;
-import Model.DAO.AppConfig;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -22,14 +21,14 @@ import javax.servlet.http.HttpSession;
 
 /**
  * Bảo vệ khu vực admin (khai báo trong web.xml cho /admin, /admin/*, /View/admin/*).
- * - Chưa đăng nhập   -> chuyển hướng sang /login (hoặc /dev-login khi bật dev login).
+ * - Chưa đăng nhập   -> chuyển hướng sang /login (kèm ?next=... với request GET).
  * - Không phải admin -> HTTP 403 + trang lỗi 403.
  * - Là admin         -> kiểm tra lại trạng thái is_active trong DB ở mỗi request;
- *                       nếu tài khoản vừa bị khóa thì hủy session và đá về đăng nhập ngay lập tức.
+ *                       nếu tài khoản vừa bị khóa thì hủy session và chuyển về /login?locked=1 ngay.
  */
 public class AdminFilter implements Filter {
 
-    /** Tên attribute session chứa user đăng nhập (hợp đồng với nhóm) */
+    /** Tên attribute session chứa user đăng nhập */
     public static final String SESSION_USER = "user";
 
     private static final Logger LOG = Logger.getLogger(AdminFilter.class.getName());
@@ -38,7 +37,6 @@ public class AdminFilter implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) {
-        // không cần cấu hình thêm
     }
 
     @Override
@@ -57,7 +55,6 @@ public class AdminFilter implements Filter {
         boolean isJsonRequest = isJsonEndpoint(req);
         HttpSession session = req.getSession(false);
         Object attr = session == null ? null : session.getAttribute(SESSION_USER);
-        boolean dev = AppConfig.isDevLoginEnabled();
 
         // 1. Chưa đăng nhập
         if (!(attr instanceof UserBean)) {
@@ -65,10 +62,11 @@ public class AdminFilter implements Filter {
                 writeJsonError(resp, HttpServletResponse.SC_UNAUTHORIZED, "unauthenticated");
                 return;
             }
-            String loginPath = dev ? "/dev-login" : "/login";
-            String target = req.getContextPath() + loginPath;
-            if (dev && "GET".equalsIgnoreCase(req.getMethod())) {
-                String next = req.getServletPath() + (req.getPathInfo() == null ? "" : req.getPathInfo());
+            String target = req.getContextPath() + "/login";
+            if ("GET".equalsIgnoreCase(req.getMethod())) {
+                String next = req.getServletPath()
+                        + (req.getPathInfo() == null ? "" : req.getPathInfo())
+                        + (req.getQueryString() == null ? "" : "?" + req.getQueryString());
                 target += "?next=" + URLEncoder.encode(next, StandardCharsets.UTF_8.name());
             }
             resp.sendRedirect(target);
@@ -97,8 +95,7 @@ public class AdminFilter implements Filter {
                     writeJsonError(resp, HttpServletResponse.SC_UNAUTHORIZED, "locked");
                     return;
                 }
-                String loginPath = dev ? "/dev-login?locked=1" : "/login?locked=1";
-                resp.sendRedirect(req.getContextPath() + loginPath);
+                resp.sendRedirect(req.getContextPath() + "/login?locked=1");
                 return;
             }
             if (status == AdminAuthCheckDAO.Status.NOT_ADMIN_OR_DELETED) {
@@ -107,8 +104,7 @@ public class AdminFilter implements Filter {
                     writeJsonError(resp, HttpServletResponse.SC_UNAUTHORIZED, "unauthenticated");
                     return;
                 }
-                String loginPath = dev ? "/dev-login" : "/login";
-                resp.sendRedirect(req.getContextPath() + loginPath);
+                resp.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
             hasUsersIsActive = AdminSchemaSupport.hasUsersIsActiveColumn();
@@ -123,9 +119,8 @@ public class AdminFilter implements Filter {
             return;
         }
 
-        // 4. Là admin hoạt động: gắn csrfToken và cờ hỗ trợ migration
+        // 4. Là admin hoạt động: gắn csrfToken và cờ schema
         req.setAttribute("csrfToken", AdminCsrfUtil.getToken(session));
-        req.setAttribute("devLoginEnabled", dev);
         req.setAttribute("hasUsersIsActive", hasUsersIsActive);
         chain.doFilter(request, response);
     }

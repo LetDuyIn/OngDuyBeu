@@ -45,9 +45,4 @@ public final class AppConfig {
         String value = get(key, null);
         return value == null || value.isEmpty() ? defaultValue : Boolean.parseBoolean(value);
     }
-
-    /** Dev login có đang bật không (chỉ dùng khi test). TODO: XÓA khi tích hợp đăng nhập thật */
-    public static boolean isDevLoginEnabled() {
-        return getBoolean("dev.login.enabled", false);
-    }
 }

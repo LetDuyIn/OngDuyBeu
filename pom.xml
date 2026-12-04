@@ -25,8 +25,6 @@
         <server.port>8080</server.port>
         <server.rmiPort>8205</server.rmiPort>
         <server.ajpPort>8009</server.ajpPort>
-        <!-- Bật dev login khi chạy thử: -DdevLogin=true (để trống = đọc từ db.properties) -->
-        <devLogin></devLogin>
         <tomcat.version>9.0.124</tomcat.version>
     </properties>
 
@@ -102,7 +100,7 @@
                             <cargo.servlet.port>${server.port}</cargo.servlet.port>
                             <cargo.rmi.port>${server.rmiPort}</cargo.rmi.port>
                             <cargo.tomcat.ajp.port>${server.ajpPort}</cargo.tomcat.ajp.port>
-                            <cargo.jvmargs>-Dfile.encoding=UTF-8 -Ddev.login.enabled=${devLogin}</cargo.jvmargs>
+                            <cargo.jvmargs>-Dfile.encoding=UTF-8</cargo.jvmargs>
                         </properties>
                     </configuration>
                     <deployables>
