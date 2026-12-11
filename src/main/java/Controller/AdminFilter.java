@@ -141,6 +141,5 @@ public class AdminFilter implements Filter {
 
     @Override
     public void destroy() {
-        // không có tài nguyên cần giải phóng
     }
 }

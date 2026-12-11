@@ -6,7 +6,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Locale;
 
 /**
  * DAO cho khách hàng tự xem, sửa thông tin, đổi mật khẩu và xóa tài khoản của chính mình.

@@ -19,7 +19,6 @@ public class CharacterEncodingFilter implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) {
-        // không cần cấu hình thêm
     }
 
     @Override
@@ -34,6 +33,5 @@ public class CharacterEncodingFilter implements Filter {
 
     @Override
     public void destroy() {
-        // không có tài nguyên cần giải phóng
     }
 }

@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <!doctype html>
 <html lang="vi">
@@ -47,13 +46,14 @@
 
     <nav class="nav-bar" aria-label="Điều hướng chính">
         <a class="nav-btn ${page == 'menu' ? 'is-active' : ''}" href="${ctx}/home?page=menu">Thực đơn</a>
+        <a class="nav-btn ${page == 'about' ? 'is-active' : ''}" href="${ctx}/home?page=about">Về chúng tôi</a>
 
         <c:if test="${not empty sessionScope.user}">
             <a class="nav-btn ${page == 'orders' ? 'is-active' : ''}" href="${ctx}/home?page=orders">Đơn hàng của tôi</a>
             <a class="nav-btn ${page == 'account' ? 'is-active' : ''}" href="${ctx}/account">Tài khoản</a>
         </c:if>
 
-        <c:if test="${not empty sessionScope.cart and not sessionScope.cart.empty}">
+        <c:if test="${not empty sessionScope.cart and not empty sessionScope.cart.items}">
             <a class="nav-btn ${page == 'checkout' ? 'is-active' : ''}" href="${ctx}/checkout">
                 Giỏ hàng (${sessionScope.cart.totalQuantity})
             </a>
@@ -87,6 +87,9 @@
             </c:when>
             <c:when test="${page == 'account'}">
                 <jsp:include page="/View/client/account.jsp" />
+            </c:when>
+            <c:when test="${page == 'about'}">
+                <jsp:include page="/View/client/about.jsp" />
             </c:when>
             <c:otherwise>
                 <jsp:include page="/View/client/menu.jsp" />

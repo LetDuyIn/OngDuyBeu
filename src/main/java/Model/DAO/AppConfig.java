@@ -40,9 +40,4 @@ public final class AppConfig {
         String value = PROPS.getProperty(key);
         return value == null ? defaultValue : value.trim();
     }
-
-    public static boolean getBoolean(String key, boolean defaultValue) {
-        String value = get(key, null);
-        return value == null || value.isEmpty() ? defaultValue : Boolean.parseBoolean(value);
-    }
 }

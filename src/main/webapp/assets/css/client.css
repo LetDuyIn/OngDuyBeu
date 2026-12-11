@@ -586,6 +586,212 @@ body {
   background: #fffafa;
 }
 
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b3261e;
+}
+
+.about-section__title {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+.founder-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #fee2e2;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffaf9 0%, #ffffff 100%);
+}
+
+.founder-card__media {
+  width: 180px;
+  height: 140px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.founder-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.founder-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.founder-card__name {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  color: #111827;
+}
+
+.founder-card__desc {
+  margin: 4px 0 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.member-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.team-card {
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-card__role {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.team-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.quote-grid--two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.about-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.quote-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quote-column__title {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #b3261e;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.quote-card--flat {
+  padding: 0;
+  border: none;
+  background: transparent;
+  flex: 1;
+}
+
+.quote-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-card__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #fee2e2;
+  background: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.quote-card__name {
+  margin: 0;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.quote-card__role {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.quote-card__text {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #b3261e;
+  background: #ffffff;
+  border-radius: 0 8px 8px 0;
+  color: #374151;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.quote-card--flat .quote-card__text {
+  background: #f9fafb;
+  flex: 1;
+}
+
 @media (max-width: 860px) {
   .header-container {
     grid-template-columns: 1fr;
@@ -600,8 +806,16 @@ body {
 
   .menu-layout,
   .checkout-layout,
-  .account-grid {
+  .account-grid,
+  .founder-card,
+  .team-grid,
+  .quote-grid--two,
+  .about-bottom-grid {
     grid-template-columns: 1fr;
+  }
+
+  .founder-card__media {
+    margin: 0 auto;
   }
 
   .nav-btn--admin {

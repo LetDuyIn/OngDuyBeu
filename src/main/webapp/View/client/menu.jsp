@@ -72,13 +72,13 @@
     <aside class="panel cart-panel" id="cart-panel" aria-label="Giỏ hàng">
         <h2 class="cart-panel__title">
             Giỏ hàng
-            <c:if test="${not empty sessionScope.cart and not sessionScope.cart.empty}">
+            <c:if test="${not empty sessionScope.cart and not empty sessionScope.cart.items}">
                 <span class="cart-badge">${sessionScope.cart.totalQuantity}</span>
             </c:if>
         </h2>
 
         <c:choose>
-            <c:when test="${empty sessionScope.cart or sessionScope.cart.empty}">
+            <c:when test="${empty sessionScope.cart or empty sessionScope.cart.items}">
                 <p class="cart-empty">Chưa có món nào trong giỏ. Hãy chọn món bên thực đơn!</p>
                 <div class="cart-total">
                     <span>Tổng tiền:</span>

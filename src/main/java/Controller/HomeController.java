@@ -121,6 +121,7 @@ public class HomeController extends HttpServlet {
             case "login":
             case "register":
             case "orders":
+            case "about":
             case "menu":
                 return p;
             default:
@@ -136,6 +137,8 @@ public class HomeController extends HttpServlet {
                 return "Đăng ký";
             case "orders":
                 return "Đơn hàng của tôi";
+            case "about":
+                return "Về chúng tôi";
             case "menu":
             default:
                 return "Thực đơn";
