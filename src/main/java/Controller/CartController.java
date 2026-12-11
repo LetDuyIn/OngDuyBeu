@@ -17,9 +17,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Xử lý giỏ hàng lưu trong session (/cart): thêm món, tăng/giảm số lượng, xóa món, xóa toàn bộ.
- */
+
+
+
 @WebServlet("/cart")
 public class CartController extends HttpServlet {
 

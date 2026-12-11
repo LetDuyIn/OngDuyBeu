@@ -11,10 +11,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO chỉ đọc cho khu vực quản trị giao dịch (transactions + transactions_contents).
- * Luôn dùng PreparedStatement, try-with-resources, không SELECT * và không lấy cột password.
- */
+
+
+
+
 public class AdminTransactionDAO {
 
     private static final String BASE_SELECT =
@@ -23,7 +23,7 @@ public class AdminTransactionDAO {
             + "FROM transactions t "
             + "LEFT JOIN users u ON u.id = t.id_user";
 
-    /** Đếm tổng số đơn hàng thỏa mãn điều kiện lọc để phục vụ phân trang. */
+    
     public int count(String keyword, Date fromDate, Date toDate, String userId) throws SQLException {
         List<Object> params = new ArrayList<>();
         String where = buildWhereClause(keyword, fromDate, toDate, userId, params);
@@ -38,7 +38,7 @@ public class AdminTransactionDAO {
         }
     }
 
-    /** Lấy danh sách đơn hàng theo trang, sắp xếp mới nhất lên đầu. */
+    
     public List<AdminTransactionView> findPage(String keyword, Date fromDate, Date toDate,
                                                String userId, int offset, int limit) throws SQLException {
         List<Object> params = new ArrayList<>();
@@ -60,7 +60,7 @@ public class AdminTransactionDAO {
         return list;
     }
 
-    /** Lấy danh sách đơn hàng phục vụ xuất CSV (chỉ đọc, giới hạn tối đa limit dòng, không lấy password). */
+    
     public List<AdminTransactionView> findAllForExport(String keyword, Date fromDate, Date toDate,
                                                        String userId, int limit) throws SQLException {
         List<Object> params = new ArrayList<>();
@@ -81,7 +81,7 @@ public class AdminTransactionDAO {
         return list;
     }
 
-    /** Lấy chi tiết một đơn hàng kèm danh sách món; trả về null nếu không tồn tại. */
+    
     public AdminTransactionView findById(String id) throws SQLException {
         String sql = BASE_SELECT + " WHERE t.id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -98,7 +98,7 @@ public class AdminTransactionDAO {
         }
     }
 
-    /** Lấy thông tin tóm tắt người dùng (chỉ id, username, full_name) để hiển thị banner đang lọc. */
+    
     public UserBean findUserSummary(String userId) throws SQLException {
         String sql = "SELECT id, username, full_name FROM users WHERE id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -119,7 +119,7 @@ public class AdminTransactionDAO {
 
     private List<AdminTransactionItemView> findItemsByTransactionId(Connection con, String transactionId)
             throws SQLException {
-        // Chỉ lấy unit_price_at_time từ transactions_contents, tuyệt đối không lấy products.price
+        
         String sql = "SELECT tc.id_transactions, tc.id_products, tc.quantity, tc.unit_price_at_time, "
                 + "p.id AS matched_product_id, p.name AS product_name, p.is_available "
                 + "FROM transactions_contents tc "

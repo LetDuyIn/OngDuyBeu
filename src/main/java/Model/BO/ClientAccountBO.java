@@ -8,9 +8,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Nghiệp vụ kiểm tra dữ liệu khi khách hàng tự sửa thông tin, đổi mật khẩu hoặc xóa tài khoản.
- */
+
+
+
 public class ClientAccountBO {
 
     private static final int MAX_FIELD_LEN = 50;

@@ -4,16 +4,16 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Thống kê tổng hợp, so sánh kỳ trước và thông số biểu đồ SVG hiển thị trên trang Tổng quan (/admin).
- */
+
+
+
 public class AdminDashboardStats implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /**
-     * Một mức chia ngang trên trục Y của biểu đồ doanh thu SVG.
-     */
+    
+
+
     public static class ChartAxisTick implements Serializable {
 
         private static final long serialVersionUID = 1L;

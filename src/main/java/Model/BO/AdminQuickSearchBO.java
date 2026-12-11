@@ -6,9 +6,9 @@ import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Nghiệp vụ tìm kiếm nhanh toàn cục cho thanh tìm nhanh (Ctrl+K).
- */
+
+
+
 public class AdminQuickSearchBO {
 
     private static final int DEFAULT_LIMIT_PER_GROUP = 4;

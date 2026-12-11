@@ -3,9 +3,9 @@ package Model.BEAN;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-/**
- * Một điểm dữ liệu doanh thu theo ngày dùng để vẽ biểu đồ SVG trên trang Tổng quan.
- */
+
+
+
 public class AdminDailyRevenuePoint implements Serializable {
 
     private static final long serialVersionUID = 1L;

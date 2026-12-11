@@ -2,9 +2,9 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Thống kê một món ăn trong Top 5 món bán chạy trên trang Tổng quan.
- */
+
+
+
 public class AdminTopProduct implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -76,7 +76,7 @@ public class AdminTopProduct implements Serializable {
         this.barPercent = barPercent;
     }
 
-    /** Tên hiển thị an toàn ngay cả khi món không còn trong bảng products. */
+    
     public String getDisplayName() {
         if (productExists && productName != null && !productName.trim().isEmpty()) {
             return productName.trim();

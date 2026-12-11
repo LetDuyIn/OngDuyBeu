@@ -14,9 +14,9 @@ import java.util.Map;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
-/**
- * Nghiệp vụ quản lý tài khoản Khách hàng (/admin/customers) và Quản trị viên (/admin/admins).
- */
+
+
+
 public class AdminUserBO {
 
     public static final String ROLE_ADMIN = "admin";
@@ -37,7 +37,7 @@ public class AdminUserBO {
 
     private final AdminUserDAO userDAO = new AdminUserDAO();
 
-    /** Kết quả tải trang danh sách kèm số đếm cho các chip lọc trạng thái. */
+    
     public static final class ListResult<T> {
         private final PageResult<T> pageResult;
         private final AdminUserDAO.StatusCounts statusCounts;
@@ -64,7 +64,7 @@ public class AdminUserBO {
         public int getActiveAdminCount() { return activeAdminCount; }
     }
 
-    /** Kết quả tạo mới / cập nhật hồ sơ / đổi mật khẩu. */
+    
     public static final class SaveResult {
         private final boolean success;
         private final boolean notFound;
@@ -96,7 +96,7 @@ public class AdminUserBO {
         public Map<String, String> getErrors() { return errors; }
     }
 
-    /** Kết quả thao tác Khóa / Mở khóa. */
+    
     public static final class ActionResult {
         private final boolean success;
         private final boolean notFound;
@@ -128,7 +128,7 @@ public class AdminUserBO {
         public String getMessage() { return message; }
     }
 
-    /** Thông tin hiển thị trang xác nhận xóa vĩnh viễn (delete-confirm.jsp). */
+    
     public static final class DeleteInfo {
         private final UserBean user;
         private final int transactionCount;
@@ -153,7 +153,7 @@ public class AdminUserBO {
         public boolean isCanDelete() { return blockReason == null; }
     }
 
-    /** Kết quả thực thi Xóa vĩnh viễn. */
+    
     public static final class DeleteResult {
         private final boolean success;
         private final boolean notFound;
@@ -193,12 +193,12 @@ public class AdminUserBO {
         public String getMessage() { return message; }
     }
 
-    /** Chuẩn hóa từ khóa tìm kiếm. */
+    
     public String normalizeKeyword(String rawKeyword) {
         return rawKeyword == null ? "" : rawKeyword.trim();
     }
 
-    /** Chuẩn hóa trạng thái lọc: all | active | locked (nếu chưa có cột is_active thì luôn trả all). */
+    
     public String normalizeStatus(String rawStatus, boolean hasIsActive) {
         if (!hasIsActive || rawStatus == null) {
             return STATUS_ALL;
@@ -210,7 +210,7 @@ public class AdminUserBO {
         return STATUS_ALL;
     }
 
-    /** Lấy danh sách Khách hàng phân trang (10 dòng/trang) kèm số đơn & tổng chi tiêu. */
+    
     public ListResult<AdminCustomerView> listCustomers(String rawKeyword, String rawStatus, String rawPage)
             throws SQLException {
         boolean hasIsActive = AdminSchemaSupport.hasUsersIsActiveColumn();
@@ -229,7 +229,7 @@ public class AdminUserBO {
         return new ListResult<>(pageResult, counts, hasIsActive, keyword, status, 0);
     }
 
-    /** Lấy danh sách Quản trị viên phân trang (10 dòng/trang). */
+    
     public ListResult<UserBean> listAdmins(String rawKeyword, String rawStatus, String rawPage)
             throws SQLException {
         boolean hasIsActive = AdminSchemaSupport.hasUsersIsActiveColumn();
@@ -249,10 +249,10 @@ public class AdminUserBO {
         return new ListResult<>(pageResult, counts, hasIsActive, keyword, status, activeAdminCount);
     }
 
-    /**
-     * Tìm tài khoản theo ID và bắt buộc khớp đúng vai trò của route (customer -> user, admin -> admin).
-     * Nếu không tồn tại hoặc khác vai trò thì trả về null để controller trả 404.
-     */
+    
+
+
+
     public UserBean getByIdForRole(String id, String expectedRole) throws SQLException {
         String trimmedId = trimToEmpty(id);
         if (trimmedId.isEmpty()) {
@@ -266,7 +266,7 @@ public class AdminUserBO {
         return user;
     }
 
-    /** Thêm mới tài khoản với vai trò cố định theo route (/admin/customers hoặc /admin/admins). */
+    
     public SaveResult createUser(String fixedRole, String rawUsername, String rawPassword, String rawConfirmPassword,
                                  String rawFullName, String rawEmail, String rawAddress) throws SQLException {
         String role = ROLE_ADMIN.equals(fixedRole) ? ROLE_ADMIN : ROLE_USER;
@@ -286,7 +286,7 @@ public class AdminUserBO {
 
         Map<String, String> errors = new LinkedHashMap<>();
 
-        // Validate username
+        
         if (username.isEmpty()) {
             errors.put("username", "Vui lòng nhập tên đăng nhập.");
         } else if (username.length() < MIN_USERNAME_LEN || username.length() > MAX_FIELD_LEN) {
@@ -297,10 +297,10 @@ public class AdminUserBO {
             errors.put("username", "Tên đăng nhập này đã tồn tại trong hệ thống.");
         }
 
-        // Validate password & confirmPassword (không giữ lại mật khẩu ra draft khi lỗi)
+        
         validatePasswordPair(rawPassword, rawConfirmPassword, "password", errors);
 
-        // Validate hồ sơ
+        
         validateProfileFields(role, fullName, email, address, errors);
 
         if (!errors.isEmpty()) {
@@ -318,7 +318,7 @@ public class AdminUserBO {
         return SaveResult.success(draft);
     }
 
-    /** Cập nhật hồ sơ (fullName, email, address); username chỉ đọc và không đổi role. */
+    
     public SaveResult updateUser(String id, String fixedRole, String rawFullName, String rawEmail, String rawAddress)
             throws SQLException {
         String role = ROLE_ADMIN.equals(fixedRole) ? ROLE_ADMIN : ROLE_USER;
@@ -354,7 +354,7 @@ public class AdminUserBO {
         return SaveResult.success(updated);
     }
 
-    /** Đổi mật khẩu tài khoản qua AdminPasswordUtil.encode(...). */
+    
     public SaveResult changePassword(String id, String fixedRole, String rawNewPassword, String rawConfirmPassword)
             throws SQLException {
         String role = ROLE_ADMIN.equals(fixedRole) ? ROLE_ADMIN : ROLE_USER;
@@ -378,12 +378,12 @@ public class AdminUserBO {
         return SaveResult.success(existing);
     }
 
-    /** Khóa tài khoản (is_active = 0): cấm tự khóa mình và cấm khóa quản trị viên hoạt động cuối cùng. */
+    
     public ActionResult lockUser(String id, String fixedRole, UserBean currentAdmin) throws SQLException {
         return changeActiveStatus(id, fixedRole, false, currentAdmin);
     }
 
-    /** Mở khóa tài khoản (is_active = 1). */
+    
     public ActionResult unlockUser(String id, String fixedRole, UserBean currentAdmin) throws SQLException {
         return changeActiveStatus(id, fixedRole, true, currentAdmin);
     }
@@ -403,7 +403,7 @@ public class AdminUserBO {
 
         String currentAdminId = currentAdmin == null ? null : currentAdmin.getId();
         if (!targetActive) {
-            // Kiểm tra nghiệp vụ an toàn ở tầng BO trước khi vào transaction DAO
+            
             if (currentAdminId != null && target.getId().equals(currentAdminId)) {
                 return ActionResult.error(target, "Bạn không thể tự khóa tài khoản đang đăng nhập của chính mình.");
             }
@@ -431,7 +431,7 @@ public class AdminUserBO {
         }
     }
 
-    /** Tải thông tin phục vụ trang xác nhận xóa vĩnh viễn (delete-confirm.jsp). */
+    
     public DeleteInfo getDeleteInfo(String id, String fixedRole, UserBean currentAdmin) throws SQLException {
         String role = ROLE_ADMIN.equals(fixedRole) ? ROLE_ADMIN : ROLE_USER;
         UserBean target = getByIdForRole(id, role);
@@ -456,9 +456,9 @@ public class AdminUserBO {
         return new DeleteInfo(target, txCount, isSelf, isLastActiveAdmin, blockReason);
     }
 
-    /**
-     * Thực thi Xóa vĩnh viễn trong 1 JDBC transaction và ghi audit log (không ghi mật khẩu/email/địa chỉ).
-     */
+    
+
+
     public DeleteResult deleteUserPermanently(String id, String fixedRole, String confirmUsername,
                                               UserBean currentAdmin) throws SQLException {
         String role = ROLE_ADMIN.equals(fixedRole) ? ROLE_ADMIN : ROLE_USER;
@@ -486,7 +486,7 @@ public class AdminUserBO {
                 UserBean deleted = outcome.getUser();
                 String actorId = currentAdmin != null ? currentAdmin.getId() : "unknown";
                 String actorUsername = currentAdmin != null ? currentAdmin.getUsername() : "unknown";
-                // Ghi log kiểm toán thao tác xóa cứng (TUYỆT ĐỐI không ghi password/email/address)
+                
                 LOG.info(String.format(
                         "AUDIT HARD_DELETE_USER actorId=%s actorUsername=%s targetId=%s targetUsername=%s targetRole=%s at=%s",
                         actorId, actorUsername, deleted.getId(), deleted.getUsername(), role, Instant.now()));

@@ -18,10 +18,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Nghiệp vụ cho trang Tổng quan (/admin): chuẩn hóa kỳ 7/30 ngày, tính % biến động,
- * tạo chuỗi doanh thu liên tục kèm tọa độ SVG và tính % thanh ngang Top 5 món.
- */
+
+
+
+
 public class AdminDashboardBO {
 
     public static final ZoneId VIETNAM_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
@@ -38,9 +38,9 @@ public class AdminDashboardBO {
 
     private final AdminDashboardDAO dashboardDAO = new AdminDashboardDAO();
 
-    /**
-     * Chỉ chấp nhận 7 hoặc 30 ngày; mọi giá trị khác đều đưa về mặc định 7 ngày.
-     */
+    
+
+
     public int normalizeRange(String rawRange) {
         if (rawRange != null && "30".equals(rawRange.trim())) {
             return 30;
@@ -52,9 +52,9 @@ public class AdminDashboardBO {
         return getStats(7);
     }
 
-    /**
-     * Lấy 6 KPI tổng hợp kèm số liệu so sánh kỳ hiện tại vs kỳ liền trước.
-     */
+    
+
+
     public AdminDashboardStats getStats(int rangeDays) throws SQLException {
         int safeRange = (rangeDays == 30) ? 30 : 7;
         LocalDate today = LocalDate.now(VIETNAM_ZONE);
@@ -72,9 +72,9 @@ public class AdminDashboardBO {
         return stats;
     }
 
-    /**
-     * Điền đủ tất cả ngày trong kỳ [today - range + 1, today] và tính sẵn tọa độ SVG cho viewBox="0 0 760 220".
-     */
+    
+
+
     public List<AdminDailyRevenuePoint> buildDailyRevenueSeries(AdminDashboardStats stats, int rangeDays)
             throws SQLException {
         int safeRange = (rangeDays == 30) ? 30 : 7;
@@ -106,7 +106,7 @@ public class AdminDashboardBO {
         long niceStep = computeNiceStep(maxRevenue);
         long niceMax = niceStep * 3L;
 
-        // 4 đường lưới ngang từ trên xuống dưới (niceMax -> 0)
+        
         List<ChartAxisTick> ticks = new ArrayList<>(4);
         for (int level = 3; level >= 0; level--) {
             long value = niceStep * level;
@@ -164,9 +164,9 @@ public class AdminDashboardBO {
         return series;
     }
 
-    /**
-     * Lấy Top N món bán chạy và tính độ rộng phần trăm cho biểu đồ thanh ngang.
-     */
+    
+
+
     public List<AdminTopProduct> getTopProducts(int limit) throws SQLException {
         List<AdminTopProduct> items = dashboardDAO.getTopProducts(limit);
         long maxQuantity = 0L;

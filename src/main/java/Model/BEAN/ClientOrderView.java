@@ -5,9 +5,9 @@ import java.sql.Date;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * View bean cho lịch sử đơn hàng của khách hàng (/home?page=orders).
- */
+
+
+
 public class ClientOrderView implements Serializable {
 
     private static final long serialVersionUID = 1L;

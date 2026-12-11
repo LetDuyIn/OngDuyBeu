@@ -13,10 +13,10 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * API tìm kiếm nhanh toàn cục cho phím tắt Ctrl+K (/admin/quick-search?q=...).
- * Được bảo vệ bởi AdminFilter. Tuân thủ MVC: ủy quyền truy vấn cho AdminQuickSearchBO/DAO.
- */
+
+
+
+
 @WebServlet("/admin/quick-search")
 public class AdminQuickSearchController extends HttpServlet {
 

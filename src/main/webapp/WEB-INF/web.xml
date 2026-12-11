@@ -6,14 +6,14 @@
 
     <display-name>Ong Duy beu</display-name>
 
-    <!-- JSTL fmt: định dạng số/tiền theo kiểu Việt Nam (45.000) cho toàn bộ ứng dụng -->
+    
     <context-param>
         <param-name>javax.servlet.jsp.jstl.fmt.locale</param-name>
         <param-value>vi_VN</param-value>
     </context-param>
 
-    <!-- ===== FILTER (thứ tự khai báo mapping = thứ tự chạy) ===== -->
-    <!-- 1. UTF-8 cho mọi request -->
+    
+    
     <filter>
         <filter-name>CharacterEncodingFilter</filter-name>
         <filter-class>Controller.CharacterEncodingFilter</filter-class>
@@ -23,7 +23,7 @@
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 
-    <!-- 2. Phân quyền khu admin -->
+    
     <filter>
         <filter-name>AdminFilter</filter-name>
         <filter-class>Controller.AdminFilter</filter-class>
@@ -35,7 +35,7 @@
         <url-pattern>/View/admin/*</url-pattern>
     </filter-mapping>
 
-    <!-- ===== JSP: UTF-8 cho mọi trang ===== -->
+    
     <jsp-config>
         <jsp-property-group>
             <url-pattern>*.jsp</url-pattern>
@@ -52,14 +52,14 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
-    <!-- ===== Trang mặc định khi mở gốc ứng dụng ===== -->
+    
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 
-    <!-- ===== Chặn truy cập trực tiếp từ trình duyệt vào JSP nội bộ ===== -->
-    <!-- auth-constraint rỗng chặn mọi request trực tiếp (HTTP 403), nhưng KHÔNG chặn
-         RequestDispatcher.forward() / jsp:include nội bộ -->
+    
+    
+
     <security-constraint>
         <web-resource-collection>
             <web-resource-name>Block Direct Access to Internal JSPs</web-resource-name>
@@ -69,7 +69,7 @@
         <auth-constraint/>
     </security-constraint>
 
-    <!-- ===== Trang lỗi chung: không bao giờ lộ stack trace ra trình duyệt ===== -->
+    
     <error-page>
         <error-code>403</error-code>
         <location>/View/admin/error/403.jsp</location>

@@ -13,10 +13,10 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Trang tổng quan /admin: hiển thị 6 chỉ số KPI kèm biến động kỳ trước,
- * biểu đồ doanh thu SVG (7/30 ngày), Top 5 món bán chạy và 5 đơn hàng gần nhất.
- */
+
+
+
+
 @WebServlet(urlPatterns = {"/admin", "/admin/"})
 public class AdminDashboardController extends AdminBaseServlet {
 

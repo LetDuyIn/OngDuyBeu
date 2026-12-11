@@ -8,13 +8,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO chỉ đọc thực đơn (bảng products) cho trang khách hàng.
- * Luôn chỉ lấy các món đang bán (is_available = 1).
- */
+
+
+
+
 public class ClientProductDAO {
 
-    /** Lấy danh sách món ăn đang bán theo từ khóa và loại món (nếu có). */
+    
     public List<ProductBean> findAvailableProducts(String keyword, String category) throws SQLException {
         List<Object> params = new ArrayList<>();
         StringBuilder sql = new StringBuilder(
@@ -55,7 +55,7 @@ public class ClientProductDAO {
         return products;
     }
 
-    /** Lấy chi tiết một món ăn đang bán theo id; trả về null nếu không tồn tại hoặc đã ẩn. */
+    
     public ProductBean findAvailableById(String id) throws SQLException {
         if (id == null || id.trim().isEmpty()) {
             return null;
@@ -81,7 +81,7 @@ public class ClientProductDAO {
         }
     }
 
-    /** Lấy danh sách loại món ăn hiện có món đang bán để hiển thị bộ lọc. */
+    
     public List<String> findAvailableCategories() throws SQLException {
         String sql = "SELECT DISTINCT categories FROM products "
                 + "WHERE is_available = 1 AND categories IS NOT NULL AND categories <> '' "

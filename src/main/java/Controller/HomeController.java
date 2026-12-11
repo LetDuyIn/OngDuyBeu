@@ -18,10 +18,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Controller trang chủ (/home, /index): giữ khung layout chung và nạp từng
- * trang chức năng con (menu, login, register, orders, account, checkout) vào vùng .main-display.
- */
+
+
+
+
 @WebServlet(urlPatterns = {"/home", "/index"})
 public class HomeController extends HttpServlet {
 

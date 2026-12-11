@@ -7,10 +7,10 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
-/**
- * Đọc cấu hình từ file db.properties (nằm trong classpath: src/main/resources).
- * Thứ tự ưu tiên: System property (-Dkey=value) > db.properties > giá trị mặc định.
- */
+
+
+
+
 public final class AppConfig {
 
     private static final String FILE_NAME = "/db.properties";

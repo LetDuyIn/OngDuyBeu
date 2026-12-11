@@ -5,11 +5,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * DAO kiểm tra trạng thái tài khoản quản trị đang đăng nhập (dùng cho AdminFilter).
- * Giúp việc khóa hoặc xóa tài khoản quản trị có hiệu lực ngay ở request tiếp theo.
- * KHÔNG truy vấn cột password.
- */
+
+
+
+
+
 public class AdminAuthCheckDAO {
 
     public enum Status {
@@ -18,7 +18,7 @@ public class AdminAuthCheckDAO {
         NOT_ADMIN_OR_DELETED
     }
 
-    /** Kiểm tra tài khoản hiện tại trong DB: còn tồn tại, còn role admin, và is_active = 1 (nếu có cột). */
+    
     public Status checkAdminStatus(String userId) throws SQLException {
         if (userId == null || userId.trim().isEmpty()) {
             return Status.NOT_ADMIN_OR_DELETED;

@@ -3,10 +3,10 @@ package Model.BEAN;
 import java.io.Serializable;
 import java.sql.Date;
 
-/**
- * Dữ liệu tóm tắt một giao dịch gần đây hiển thị trên trang Tổng quan (/admin).
- * Tách riêng tên class để không trùng với view model của các phần khác.
- */
+
+
+
+
 public class AdminRecentTransaction implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -69,7 +69,7 @@ public class AdminRecentTransaction implements Serializable {
         this.customerUsername = customerUsername;
     }
 
-    /** Tên hiển thị ưu tiên họ tên, sau đó tới username hoặc mã user. */
+    
     public String getDisplayCustomerName() {
         if (customerFullName != null && !customerFullName.trim().isEmpty()) {
             return customerFullName.trim();

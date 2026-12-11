@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <%-- 6 thẻ KPI gọn (không viền màu trái, dùng SVG icon đồng bộ) --%>
+    
     <section aria-label="Chỉ số thống kê nhanh">
         <div class="kpi-grid">
             <a class="kpi-card" href="${ctx}/admin/products?status=available">
@@ -87,7 +87,7 @@
         </div>
     </section>
 
-    <%-- Biểu đồ doanh thu theo ngày vẽ bằng SVG sinh phía server --%>
+    
     <section class="card" aria-labelledby="revenue-chart-title">
         <div class="card__head">
             <div>
@@ -135,7 +135,7 @@
         </div>
     </section>
 
-    <%-- Hàng dưới: Top 5 món bán chạy & 5 đơn hàng gần nhất --%>
+    
     <div class="grid-2">
         <section class="card" aria-labelledby="top-products-title">
             <div class="card__head">

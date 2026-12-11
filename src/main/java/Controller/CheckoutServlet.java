@@ -15,9 +15,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Xử lý trang xác nhận và thanh toán đơn hàng (/checkout).
- */
+
+
+
 @WebServlet("/checkout")
 public class CheckoutServlet extends HttpServlet {
 

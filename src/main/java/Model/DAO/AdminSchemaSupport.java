@@ -5,11 +5,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * Kiểm tra an toàn sự tồn tại của các cột migration (ví dụ users.is_active).
- * Dùng cache ngắn (2 giây) để tránh truy vấn information_schema liên tục nhưng vẫn
- * tự nhận ra ngay khi người dùng chạy file migration 001 mà không cần khởi động lại server.
- */
+
+
+
+
+
 public final class AdminSchemaSupport {
 
     private static final long CACHE_TTL_MS = 2_000L;
@@ -23,7 +23,7 @@ public final class AdminSchemaSupport {
     private AdminSchemaSupport() {
     }
 
-    /** Trả về true nếu bảng users đã có cột is_active (đã chạy migration 001). */
+    
     public static boolean hasUsersIsActiveColumn() throws SQLException {
         long now = System.currentTimeMillis();
         Boolean cached = cachedHasIsActive;
@@ -35,7 +35,7 @@ public final class AdminSchemaSupport {
         }
     }
 
-    /** Kiểm tra trực tiếp trên kết nối sẵn có và cập nhật cache. */
+    
     public static boolean hasUsersIsActiveColumn(Connection con) throws SQLException {
         long now = System.currentTimeMillis();
         Boolean cached = cachedHasIsActive;
@@ -52,7 +52,7 @@ public final class AdminSchemaSupport {
         return exists;
     }
 
-    /** Xóa cache để lần gọi kế tiếp kiểm tra lại ngay. */
+    
     public static void invalidateCache() {
         cachedHasIsActive = null;
         cachedAtMs = 0L;

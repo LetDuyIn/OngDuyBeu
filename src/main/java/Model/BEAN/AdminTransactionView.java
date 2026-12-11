@@ -5,9 +5,9 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Bean hiển thị thông tin giao dịch cho trang quản trị (kết hợp transactions và users).
- */
+
+
+
 public class AdminTransactionView implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -25,7 +25,7 @@ public class AdminTransactionView implements Serializable {
     public AdminTransactionView() {
     }
 
-    /** Tổng thành tiền tính lại từ danh sách món trong đơn (theo unit_price_at_time). */
+    
     public long getComputedTotal() {
         long sum = 0L;
         for (AdminTransactionItemView item : items) {
@@ -36,12 +36,12 @@ public class AdminTransactionView implements Serializable {
         return sum;
     }
 
-    /** Kiểm tra tổng các dòng món có khớp với total_amount lưu trên đơn hay không. */
+    
     public boolean isTotalMatched() {
         return getComputedTotal() == (long) totalAmount;
     }
 
-    /** Giá trị tuyệt đối phần chênh lệch giữa tổng các dòng món và total_amount trên đơn. */
+    
     public long getAbsTotalDifference() {
         return Math.abs(getComputedTotal() - (long) totalAmount);
     }

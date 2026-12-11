@@ -14,9 +14,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Controller quản lý Món ăn (/admin/products): danh sách, tìm kiếm/lọc, thêm, sửa, ẩn/hiện món.
- */
+
+
+
 @WebServlet("/admin/products")
 public class AdminProductController extends AdminBaseServlet {
 
@@ -50,7 +50,7 @@ public class AdminProductController extends AdminBaseServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        // Bắt buộc kiểm tra CSRF trước mọi thao tác thay đổi dữ liệu
+        
         if (!verifyCsrf(req, resp)) {
             return;
         }

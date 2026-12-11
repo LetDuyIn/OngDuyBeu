@@ -19,16 +19,16 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Bảo vệ khu vực admin (khai báo trong web.xml cho /admin, /admin/*, /View/admin/*).
- * - Chưa đăng nhập   -> chuyển hướng sang /login (kèm ?next=... với request GET).
- * - Không phải admin -> HTTP 403 + trang lỗi 403.
- * - Là admin         -> kiểm tra lại trạng thái is_active trong DB ở mỗi request;
- *                       nếu tài khoản vừa bị khóa thì hủy session và chuyển về /login?locked=1 ngay.
- */
+
+
+
+
+
+
+
 public class AdminFilter implements Filter {
 
-    /** Tên attribute session chứa user đăng nhập */
+    
     public static final String SESSION_USER = "user";
 
     private static final Logger LOG = Logger.getLogger(AdminFilter.class.getName());
@@ -45,7 +45,7 @@ public class AdminFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse resp = (HttpServletResponse) response;
 
-        // Đặt header bảo mật cho mọi phản hồi thuộc khu vực admin (kể cả lỗi 401/403/500)
+        
         resp.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
         resp.setHeader("Pragma", "no-cache");
         resp.setDateHeader("Expires", 0);
@@ -56,7 +56,7 @@ public class AdminFilter implements Filter {
         HttpSession session = req.getSession(false);
         Object attr = session == null ? null : session.getAttribute(SESSION_USER);
 
-        // 1. Chưa đăng nhập
+        
         if (!(attr instanceof UserBean)) {
             if (isJsonRequest) {
                 writeJsonError(resp, HttpServletResponse.SC_UNAUTHORIZED, "unauthenticated");
@@ -73,7 +73,7 @@ public class AdminFilter implements Filter {
             return;
         }
 
-        // 2. Đã đăng nhập nhưng không phải admin
+        
         UserBean user = (UserBean) attr;
         if (!user.isAdmin()) {
             if (isJsonRequest) {
@@ -85,7 +85,7 @@ public class AdminFilter implements Filter {
             return;
         }
 
-        // 3. Kiểm tra lại trạng thái is_active / role từ DB để việc khóa tài khoản có hiệu lực ngay
+        
         boolean hasUsersIsActive;
         try {
             AdminAuthCheckDAO.Status status = authCheckDAO.checkAdminStatus(user.getId());
@@ -119,7 +119,7 @@ public class AdminFilter implements Filter {
             return;
         }
 
-        // 4. Là admin hoạt động: gắn csrfToken và cờ schema
+        
         req.setAttribute("csrfToken", AdminCsrfUtil.getToken(session));
         req.setAttribute("hasUsersIsActive", hasUsersIsActive);
         chain.doFilter(request, response);

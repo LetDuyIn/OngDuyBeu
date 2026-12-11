@@ -7,9 +7,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * DAO cho khách hàng tự xem, sửa thông tin, đổi mật khẩu và xóa tài khoản của chính mình.
- */
+
+
+
 public class ClientAccountDAO {
 
     public enum PasswordChangeOutcome {
@@ -40,7 +40,7 @@ public class ClientAccountDAO {
         public int getTransactionCount() { return transactionCount; }
     }
 
-    /** Lấy thông tin tài khoản hiện tại (không bao gồm password). */
+    
     public UserBean findById(String userId) throws SQLException {
         if (userId == null || userId.trim().isEmpty()) {
             return null;
@@ -71,7 +71,7 @@ public class ClientAccountDAO {
         }
     }
 
-    /** Đếm số đơn hàng của user để thông báo trước khi xóa tài khoản. */
+    
     public int countTransactions(String userId) throws SQLException {
         if (userId == null || userId.trim().isEmpty()) {
             return 0;
@@ -86,7 +86,7 @@ public class ClientAccountDAO {
         }
     }
 
-    /** Cập nhật họ tên, email, địa chỉ của chính user. */
+    
     public boolean updateProfile(String userId, String fullName, String email, String address)
             throws SQLException {
         String sql = "UPDATE users SET full_name = ?, email = ?, address = ? WHERE id = ?";
@@ -100,7 +100,7 @@ public class ClientAccountDAO {
         }
     }
 
-    /** Kiểm tra mật khẩu cũ và cập nhật mật khẩu mới trong 1 transaction. */
+    
     public PasswordChangeOutcome changePassword(String userId, String currentRawPassword, String newEncodedPassword)
             throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
@@ -148,12 +148,12 @@ public class ClientAccountDAO {
         }
     }
 
-    /**
-     * Xóa vĩnh viễn tài khoản của chính user đang đăng nhập trong 1 JDBC transaction:
-     * - Kiểm tra mật khẩu hiện tại & xác nhận tên đăng nhập.
-     * - Nếu là admin: bảo đảm vẫn còn ít nhất 1 admin hoạt động khác.
-     * - Nếu đã có đơn hàng (transactions): từ chối để bảo toàn lịch sử hóa đơn.
-     */
+    
+
+
+
+
+
     public SelfDeleteOutcome deleteOwnAccount(String userId, String currentRawPassword, String confirmUsername)
             throws SQLException {
         try (Connection con = DBConnection.getConnection()) {

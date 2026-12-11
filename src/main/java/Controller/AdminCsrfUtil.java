@@ -7,12 +7,12 @@ import java.util.Base64;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
-/**
- * Chống CSRF đơn giản: mỗi session có 1 token ngẫu nhiên.
- * - AdminFilter đặt token vào request attribute "csrfToken" để JSP in ra form:
- *     <input type="hidden" name="csrfToken" value="${csrfToken}">
- * - Controller gọi isValid(request) trước mọi thao tác POST thay đổi dữ liệu.
- */
+
+
+
+
+
+
 public final class AdminCsrfUtil {
 
     public static final String SESSION_KEY = "ADMIN_CSRF_TOKEN";
@@ -23,7 +23,7 @@ public final class AdminCsrfUtil {
     private AdminCsrfUtil() {
     }
 
-    /** Lấy token của session, chưa có thì sinh mới. */
+    
     public static String getToken(HttpSession session) {
         synchronized (session) {
             String token = (String) session.getAttribute(SESSION_KEY);
@@ -37,7 +37,7 @@ public final class AdminCsrfUtil {
         }
     }
 
-    /** So sánh token gửi lên (tham số csrfToken) với token trong session. */
+    
     public static boolean isValid(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
@@ -48,7 +48,7 @@ public final class AdminCsrfUtil {
         if (expected == null || actual == null) {
             return false;
         }
-        // so sánh thời gian hằng để tránh đoán token theo thời gian phản hồi
+        
         return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
                 actual.getBytes(StandardCharsets.UTF_8));
     }

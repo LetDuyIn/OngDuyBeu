@@ -9,10 +9,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO thống kê số lượng bán ra và doanh thu từng món ăn (chỉ đọc).
- * Luôn dùng unit_price_at_time (không dùng products.price) và LEFT JOIN products để không sót món ẩn/đã mất.
- */
+
+
+
+
 public class AdminStatisticsDAO {
 
     public List<AdminProductStatView> findProductSalesStats(Date fromDate, Date toDate) throws SQLException {

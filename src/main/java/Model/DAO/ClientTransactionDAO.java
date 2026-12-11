@@ -17,9 +17,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * DAO phục vụ tạo đơn hàng (thanh toán) và xem lịch sử đơn hàng của khách hàng.
- */
+
+
+
 public class ClientTransactionDAO {
 
     private static final Pattern AUTO_ID_PATTERN = Pattern.compile("^T[0-9]+$");
@@ -74,12 +74,12 @@ public class ClientTransactionDAO {
         }
     }
 
-    /**
-     * Tạo đơn hàng mới trong 1 JDBC transaction:
-     * - Kiểm tra lại từng món trong bảng products (is_available = 1) và lấy giá hiện hành từ DB.
-     * - Tính tổng tiền bằng long trước khi ép về int.
-     * - Ghi vào transactions và transactions_contents.
-     */
+    
+
+
+
+
+
     public CreateOrderOutcome createOrder(String userId, String address, List<CartItem> requestedItems)
             throws SQLException {
         if (requestedItems == null || requestedItems.isEmpty()) {
@@ -155,7 +155,7 @@ public class ClientTransactionDAO {
         }
     }
 
-    /** Lấy danh sách đơn hàng của 1 user kèm chi tiết từng món, mới nhất lên đầu. */
+    
     public List<ClientOrderView> findOrdersByUserId(String userId) throws SQLException {
         if (userId == null || userId.trim().isEmpty()) {
             return new ArrayList<>();

@@ -3,10 +3,10 @@ package Model.BEAN;
 import java.io.Serializable;
 import java.util.Locale;
 
-/**
- * Bean hiển thị mỗi dòng trên trang Quản lý Khách hàng (/admin/customers),
- * kết hợp thông tin tài khoản (không bao gồm mật khẩu) với số đơn và tổng chi tiêu.
- */
+
+
+
+
 public class AdminCustomerView implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -96,7 +96,7 @@ public class AdminCustomerView implements Serializable {
         this.totalSpent = totalSpent;
     }
 
-    /** Trả về 1-2 chữ cái đầu từ họ tên (hoặc username) để vẽ avatar chữ cái đầu. */
+    
     public String getInitials() {
         String source = (fullName != null && !fullName.trim().isEmpty())
                 ? fullName.trim()

@@ -13,9 +13,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO truy vấn số liệu thống kê, doanh thu theo ngày, top món bán chạy và đơn hàng gần đây (/admin).
- */
+
+
+
 public class AdminDashboardDAO {
 
     private static final String SQL_AVAILABLE_PRODUCTS =
@@ -57,16 +57,16 @@ public class AdminDashboardDAO {
             + "ORDER BY t.created_at DESC, t.id DESC "
             + "LIMIT ?";
 
-    /**
-     * Lấy 6 chỉ số KPI tổng hợp (không tính so sánh kỳ).
-     */
+    
+
+
     public AdminDashboardStats getStats() throws SQLException {
         return getStats(null, null, null, null);
     }
 
-    /**
-     * Lấy 6 chỉ số KPI tổng hợp kèm số đơn và doanh thu của kỳ hiện tại / kỳ trước.
-     */
+    
+
+
     public AdminDashboardStats getStats(LocalDate currentStart, LocalDate currentEnd,
                                         LocalDate prevStart, LocalDate prevEnd) throws SQLException {
         AdminDashboardStats stats = new AdminDashboardStats();
@@ -98,9 +98,9 @@ public class AdminDashboardDAO {
         return stats;
     }
 
-    /**
-     * Truy vấn doanh thu và số đơn theo từng ngày có phát sinh giao dịch trong khoảng [startDate, endDate].
-     */
+    
+
+
     public List<AdminDailyRevenuePoint> getDailyRevenuePoints(LocalDate startDate, LocalDate endDate)
             throws SQLException {
         List<AdminDailyRevenuePoint> list = new ArrayList<>();
@@ -125,9 +125,9 @@ public class AdminDashboardDAO {
         return list;
     }
 
-    /**
-     * Truy vấn Top N món bán chạy theo tổng số lượng bán ra (dùng unit_price_at_time, LEFT JOIN products).
-     */
+    
+
+
     public List<AdminTopProduct> getTopProducts(int limit) throws SQLException {
         int safeLimit = Math.max(1, limit);
         List<AdminTopProduct> list = new ArrayList<>();
@@ -153,9 +153,9 @@ public class AdminDashboardDAO {
         return list;
     }
 
-    /**
-     * Lấy danh sách đơn hàng gần đây nhất (không lấy cột mật khẩu từ bảng users).
-     */
+    
+
+
     public List<AdminRecentTransaction> getRecentTransactions(int limit) throws SQLException {
         int safeLimit = Math.max(1, limit);
         List<AdminRecentTransaction> list = new ArrayList<>();

@@ -2,10 +2,10 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Bean hiển thị thống kê số lượng bán và doanh thu của từng món (/admin/statistics).
- * Doanh thu luôn tính theo unit_price_at_time trong transactions_contents.
- */
+
+
+
+
 public class AdminProductStatView implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -47,11 +47,11 @@ public class AdminProductStatView implements Serializable {
     public int getOrderCount() { return orderCount; }
     public void setOrderCount(int orderCount) { this.orderCount = orderCount; }
 
-    /** Tỷ lệ % so với món bán nhiều nhất (0..100) để vẽ độ rộng cột CSS thuần */
+    
     public int getQuantityPercent() { return quantityPercent; }
     public void setQuantityPercent(int quantityPercent) { this.quantityPercent = quantityPercent; }
 
-    /** Tên hiển thị gọn trên biểu đồ (rơi về mã món nếu món không còn trong bảng products) */
+    
     public String getDisplayName() {
         return (productExists && productName != null && !productName.trim().isEmpty())
                 ? productName

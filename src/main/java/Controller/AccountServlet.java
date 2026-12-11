@@ -13,10 +13,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Quản lý thông tin tài khoản của chính người dùng đang đăng nhập (/account):
- * xem/sửa hồ sơ, đổi mật khẩu và xóa tài khoản.
- */
+
+
+
+
 @WebServlet("/account")
 public class AccountServlet extends HttpServlet {
 

@@ -11,10 +11,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO tìm kiếm nhanh toàn cục (Ctrl+K) cho Món ăn, Tài khoản và Giao dịch.
- * Chỉ đọc, dùng PreparedStatement + ESCAPE '!', tuyệt đối không đọc cột password.
- */
+
+
+
+
 public class AdminQuickSearchDAO {
 
     public List<AdminQuickSearchItem> search(String keyword, int limitPerGroup) throws SQLException {
@@ -25,7 +25,7 @@ public class AdminQuickSearchDAO {
         String pattern = AdminSqlUtil.toContainsPattern(keyword);
 
         try (Connection con = DBConnection.getConnection()) {
-            // 1. Món ăn
+            
             String sqlProd = "SELECT id, name, categories FROM products "
                     + "WHERE name LIKE ? ESCAPE '!' OR id LIKE ? ESCAPE '!' ORDER BY id ASC LIMIT ?";
             try (PreparedStatement ps = con.prepareStatement(sqlProd)) {
@@ -46,7 +46,7 @@ public class AdminQuickSearchDAO {
                 }
             }
 
-            // 2. Tài khoản (KHÔNG lấy cột password)
+            
             String sqlUser = "SELECT id, username, full_name, role FROM users "
                     + "WHERE id LIKE ? ESCAPE '!' OR username LIKE ? ESCAPE '!' OR full_name LIKE ? ESCAPE '!' "
                     + "ORDER BY id ASC LIMIT ?";
@@ -73,7 +73,7 @@ public class AdminQuickSearchDAO {
                 }
             }
 
-            // 3. Giao dịch
+            
             String sqlTx = "SELECT t.id, t.created_at, u.full_name FROM transactions t "
                     + "LEFT JOIN users u ON u.id = t.id_user "
                     + "WHERE t.id LIKE ? ESCAPE '!' OR u.full_name LIKE ? ESCAPE '!' "

@@ -14,9 +14,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Controller chỉ đọc cho chức năng lịch sử và chi tiết giao dịch (/admin/transactions).
- */
+
+
+
 @WebServlet("/admin/transactions")
 public class AdminTransactionController extends AdminBaseServlet {
 
@@ -69,7 +69,7 @@ public class AdminTransactionController extends AdminBaseServlet {
         req.setAttribute("toDate", toDate);
         req.setAttribute("userId", userId);
 
-        // Tính sẵn mốc ngày chọn nhanh theo múi giờ Việt Nam để render link sạch ở JSP
+        
         LocalDate today = LocalDate.now(VN_ZONE);
         req.setAttribute("presetToday", today.toString());
         req.setAttribute("presetWeekFrom", today.minusDays(6).toString());
@@ -97,7 +97,7 @@ public class AdminTransactionController extends AdminBaseServlet {
         resp.setHeader("Content-Disposition", "attachment; filename=\"giao-dich-ong-duy-beu.csv\"");
         resp.setHeader("X-Content-Type-Options", "nosniff");
         try (PrintWriter writer = resp.getWriter()) {
-            // Ghi UTF-8 BOM để Microsoft Excel mở hiển thị đúng tiếng Việt có dấu
+            
             writer.write('\uFEFF');
             writer.write(exportResult.getCsvContent());
         }

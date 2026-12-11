@@ -9,9 +9,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Nghiệp vụ Đăng nhập và Đăng ký tài khoản khách hàng.
- */
+
+
+
 public class AuthBO {
 
     private static final int MAX_FIELD_LEN = 50;
@@ -63,7 +63,7 @@ public class AuthBO {
         public Map<String, String> getErrors() { return errors; }
     }
 
-    /** Kiểm tra thông tin đăng nhập, trạng thái khóa (is_active) và xóa password trước khi trả về. */
+    
     public LoginResult login(String rawUsername, String rawPassword) throws SQLException {
         String username = trimToEmpty(rawUsername);
         if (username.isEmpty() || rawPassword == null || rawPassword.isEmpty()) {
@@ -86,7 +86,7 @@ public class AuthBO {
         return new LoginResult(LoginStatus.SUCCESS, user, null);
     }
 
-    /** Kiểm tra dữ liệu đăng ký và tạo tài khoản mới với role = "user". */
+    
     public RegisterResult register(String rawUsername, String rawPassword, String rawConfirmPassword,
                                    String rawFullName, String rawEmail, String rawAddress) throws SQLException {
         String username = trimToEmpty(rawUsername);

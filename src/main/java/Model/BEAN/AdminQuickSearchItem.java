@@ -2,10 +2,10 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Kết quả một mục trong hộp tìm kiếm nhanh toàn cục (Ctrl+K).
- * Chỉ mang dữ liệu hiển thị an toàn, không bao giờ chứa mật khẩu.
- */
+
+
+
+
 public class AdminQuickSearchItem implements Serializable {
 
     private static final long serialVersionUID = 1L;

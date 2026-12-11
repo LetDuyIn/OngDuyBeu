@@ -13,10 +13,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Xử lý đăng nhập (/login): kiểm tra tài khoản, khóa phiên cũ (chống session fixation)
- * và lưu UserBean vào session attribute "user" khớp với AdminFilter.
- */
+
+
+
+
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
@@ -98,7 +98,7 @@ public class LoginServlet extends HttpServlet {
         return "/home";
     }
 
-    /** Chỉ chấp nhận đường dẫn nội bộ dạng "/..." để tránh open redirect và header injection. */
+    
     static String safeNext(String next) {
         if (next == null || !next.startsWith("/") || next.startsWith("//")
                 || next.contains("\\") || next.contains("\r") || next.contains("\n")) {

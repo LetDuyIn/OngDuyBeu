@@ -2,10 +2,10 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Bean khớp bảng transactions_contents (các món trong 1 đơn hàng).
- * unitPriceAtTime: giá món tại thời điểm đặt (KHÔNG dùng products.price để tính lại).
- */
+
+
+
+
 public class TransactionContentBean implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -7,9 +7,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Đăng xuất phiên làm việc hiện tại (/logout) và quay về trang chủ.
- */
+
+
+
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
 

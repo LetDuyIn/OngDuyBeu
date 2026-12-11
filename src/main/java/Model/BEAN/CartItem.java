@@ -2,9 +2,9 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Một dòng sản phẩm trong giỏ hàng lưu trong session.
- */
+
+
+
 public class CartItem implements Serializable {
 
     private static final long serialVersionUID = 1L;

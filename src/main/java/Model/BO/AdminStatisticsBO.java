@@ -11,9 +11,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Nghiệp vụ thống kê món ăn đã bán (/admin/statistics): validate khoảng ngày và tính % vẽ biểu đồ.
- */
+
+
+
 public class AdminStatisticsBO {
 
     private static final Pattern DATE_PATTERN = Pattern.compile("^\\d{4}-\\d{2}-\\d{2}$");
@@ -99,7 +99,7 @@ public class AdminStatisticsBO {
             totalQuantity += item.getTotalQuantity();
             totalRevenue += item.getTotalRevenue();
         }
-        // Tính % độ rộng thanh biểu đồ so với món bán chạy nhất
+        
         for (AdminProductStatView item : items) {
             int pct = (maxQuantity > 0L && item.getTotalQuantity() > 0L)
                     ? (int) Math.max(4L, Math.round((item.getTotalQuantity() * 100.0) / maxQuantity))

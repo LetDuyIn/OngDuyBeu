@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * BO xử lý nghiệp vụ và kiểm tra dữ liệu đầu vào cho chức năng Quản lý Món ăn.
- */
+
+
+
 public class AdminProductBO {
 
     private static final int MAX_TEXT_LENGTH = 50;
@@ -19,7 +19,7 @@ public class AdminProductBO {
 
     private final AdminProductDAO dao = new AdminProductDAO();
 
-    /** Bộ đếm số món theo 3 trạng thái để hiển thị trên các chip lọc. */
+    
     public static final class StatusCounts {
         private final int allCount;
         private final int availableCount;
@@ -36,7 +36,7 @@ public class AdminProductBO {
         public int getHiddenCount() { return hiddenCount; }
     }
 
-    /** Kết quả thao tác thêm/sửa món ăn kèm map lỗi từng trường để giữ lại dữ liệu trên form. */
+    
     public static final class SaveResult {
         private final boolean success;
         private final boolean notFound;
@@ -56,7 +56,7 @@ public class AdminProductBO {
         public Map<String, String> getErrors() { return errors; }
     }
 
-    /** Tìm kiếm, lọc và phân trang danh sách món ăn. */
+    
     public PageResult<ProductBean> searchProducts(String keyword, String category, String status, String rawPage)
             throws SQLException {
         String cleanKeyword = trimToEmpty(keyword);
@@ -73,7 +73,7 @@ public class AdminProductBO {
         return result;
     }
 
-    /** Lấy số đếm 3 chip trạng thái (Tất cả / Đang bán / Đã ẩn) theo từ khóa và loại hiện tại. */
+    
     public StatusCounts getStatusCounts(String keyword, String category) throws SQLException {
         int[] counts = dao.countByStatus(trimToEmpty(keyword), trimToEmpty(category));
         return new StatusCounts(counts[0], counts[1], counts[2]);
@@ -91,7 +91,7 @@ public class AdminProductBO {
         return dao.findById(cleanId);
     }
 
-    /** Kiểm tra dữ liệu và thêm món mới vào DB. */
+    
     public SaveResult create(String rawName, String rawPrice, String rawCategories, String rawImgUrl, boolean available)
             throws SQLException {
         ProductBean product = new ProductBean();
@@ -106,7 +106,7 @@ public class AdminProductBO {
         return new SaveResult(true, false, product, errors);
     }
 
-    /** Kiểm tra tồn tại, validate dữ liệu và cập nhật món ăn trong DB. */
+    
     public SaveResult update(String id, String rawName, String rawPrice, String rawCategories,
                              String rawImgUrl, boolean available) throws SQLException {
         String cleanId = trimToEmpty(id);
@@ -131,13 +131,13 @@ public class AdminProductBO {
         return new SaveResult(true, false, product, errors);
     }
 
-    /** Xóa mềm món ăn (is_available = 0). */
+    
     public boolean hide(String id) throws SQLException {
         String cleanId = trimToEmpty(id);
         return !cleanId.isEmpty() && dao.hideProduct(cleanId);
     }
 
-    /** Khôi phục món ăn (is_available = 1). */
+    
     public boolean restore(String id) throws SQLException {
         String cleanId = trimToEmpty(id);
         return !cleanId.isEmpty() && dao.restoreProduct(cleanId);

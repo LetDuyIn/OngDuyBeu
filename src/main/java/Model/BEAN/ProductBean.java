@@ -2,10 +2,10 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Bean khớp bảng products.
- * is_available: true (1) = đang bán, false (0) = đã ẩn (xóa mềm). Trong EL dùng ${p.available}
- */
+
+
+
+
 public class ProductBean implements Serializable {
 
     private static final long serialVersionUID = 1L;

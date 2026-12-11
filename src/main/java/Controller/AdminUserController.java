@@ -15,12 +15,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Controller quản lý Tài khoản v2:
- * - /admin/customers : quản lý Khách hàng (cố định role = 'user')
- * - /admin/admins    : quản lý Quản trị viên (cố định role = 'admin')
- * - /admin/users     : đường dẫn cũ, chuyển hướng 302 sang /admin/customers (giữ tham số q nếu có)
- */
+
+
+
+
+
+
 @WebServlet(urlPatterns = {"/admin/customers", "/admin/admins", "/admin/users"})
 public class AdminUserController extends AdminBaseServlet {
 
@@ -32,7 +32,7 @@ public class AdminUserController extends AdminBaseServlet {
 
     private final AdminUserBO userBO = new AdminUserBO();
 
-    /** Ngữ cảnh cố định theo route để tách biệt hoàn toàn khách hàng và quản trị viên. */
+    
     private static final class RouteContext {
         final String fixedRole;
         final String basePath;
@@ -91,7 +91,7 @@ public class AdminUserController extends AdminBaseServlet {
             return;
         }
 
-        // Bắt buộc kiểm tra CSRF trước mọi thao tác thay đổi dữ liệu
+        
         if (!verifyCsrf(req, resp)) {
             return;
         }
@@ -269,7 +269,7 @@ public class AdminUserController extends AdminBaseServlet {
         }
 
         UserBean saved = res.getUser();
-        // Đồng bộ tên hiển thị trên topbar nếu quản trị viên vừa tự cập nhật hồ sơ của mình
+        
         UserBean currentAdmin = getCurrentAdmin(req);
         if (currentAdmin != null && saved.getId().equals(currentAdmin.getId())) {
             currentAdmin.setFullName(saved.getFullName());

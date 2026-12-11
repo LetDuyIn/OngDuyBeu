@@ -12,15 +12,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/**
- * DAO quản lý tài khoản (bảng users) cho khu vực quản trị v2 (/admin/customers & /admin/admins).
- *
- * Quy tắc bảo mật & an toàn dữ liệu:
- * - TUYỆT ĐỐI KHÔNG dùng SELECT * trên bảng users, KHÔNG đọc hay trả về cột password.
- * - Luôn kiểm tra AdminSchemaSupport.hasUsersIsActiveColumn(con) trước khi chạm cột is_active.
- * - Mọi câu lệnh LIKE đều dùng AdminSqlUtil.toContainsPattern + ESCAPE '!'.
- * - Khóa/Mở khóa và Xóa vĩnh viễn chạy trong 1 JDBC transaction có khóa dòng (FOR UPDATE).
- */
+
+
+
+
+
+
+
+
+
 public class AdminUserDAO {
 
     private static final String ROLE_ADMIN = "admin";
@@ -34,7 +34,7 @@ public class AdminUserDAO {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final int MAX_INSERT_ATTEMPTS = 4;
 
-    /** Bộ đếm số tài khoản theo trạng thái cho các chip lọc (Tất cả / Hoạt động / Đã khóa). */
+    
     public static final class StatusCounts {
         private final int total;
         private final int active;
@@ -123,10 +123,10 @@ public class AdminUserDAO {
         }
     }
 
-    /**
-     * Đếm số tài khoản theo trạng thái (tất cả / hoạt động / đã khóa) cho một vai trò và từ khóa tìm kiếm.
-     * Chạy trong 1 câu SQL duy nhất; an toàn khi chưa chạy migration 001.
-     */
+    
+
+
+
     public StatusCounts countByStatus(String role, String keyword) throws SQLException {
         String normalizedRole = normalizeFixedRole(role);
         try (Connection con = DBConnection.getConnection()) {
@@ -162,10 +162,10 @@ public class AdminUserDAO {
         }
     }
 
-    /**
-     * Lấy một trang Khách hàng (role = 'user') kèm số đơn & tổng chi tiêu bằng 1 câu SQL LEFT JOIN duy nhất.
-     * Không phát sinh N+1 query.
-     */
+    
+
+
+
     public List<AdminCustomerView> findCustomerPage(String keyword, String status, int offset, int limit)
             throws SQLException {
         List<AdminCustomerView> list = new ArrayList<>();
@@ -204,9 +204,9 @@ public class AdminUserDAO {
         return list;
     }
 
-    /**
-     * Lấy một trang Quản trị viên (role = 'admin'), không truy vấn bảng transactions và không lấy password.
-     */
+    
+
+
     public List<UserBean> findAdminPage(String keyword, String status, int offset, int limit) throws SQLException {
         List<UserBean> list = new ArrayList<>();
         try (Connection con = DBConnection.getConnection()) {
@@ -235,7 +235,7 @@ public class AdminUserDAO {
         return list;
     }
 
-    /** Tìm một tài khoản theo mã id (không đọc password). */
+    
     public UserBean findById(String id) throws SQLException {
         if (id == null || id.trim().isEmpty()) {
             return null;
@@ -253,14 +253,14 @@ public class AdminUserDAO {
         }
     }
 
-    /** Kiểm tra username đã tồn tại chưa (so sánh không phân biệt hoa thường). */
+    
     public boolean existsByUsername(String username, String excludeId) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             return existsByUsername(con, username, excludeId);
         }
     }
 
-    /** Đếm số đơn hàng của một tài khoản để kiểm tra điều kiện xóa vĩnh viễn. */
+    
     public int countTransactionsByUserId(String userId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM transactions WHERE id_user = ?";
         try (Connection con = DBConnection.getConnection();
@@ -272,7 +272,7 @@ public class AdminUserDAO {
         }
     }
 
-    /** Đếm tổng số quản trị viên đang hoạt động (is_active = 1 nếu đã có cột migration). */
+    
     public int countActiveAdmins() throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             boolean hasIsActive = AdminSchemaSupport.hasUsersIsActiveColumn(con);
@@ -286,11 +286,11 @@ public class AdminUserDAO {
         }
     }
 
-    /**
-     * Thêm tài khoản mới với mã tự sinh dạng U005, U010...
-     * Nếu trùng khóa chính khi ghi đồng thời (SQLState 23000) sẽ tự thử lại và fallback sang U + 8 ký tự ngẫu nhiên.
-     * Nếu trùng username (trên DB đã có UNIQUE(username) hoặc kiểm tra trước khi insert) trả về DUPLICATE_USERNAME.
-     */
+    
+
+
+
+
     public InsertOutcome insert(UserBean user, String encodedPassword) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             if (existsByUsername(con, user.getUsername(), null)) {
@@ -322,7 +322,7 @@ public class AdminUserDAO {
                     return InsertOutcome.SUCCESS;
                 } catch (SQLException e) {
                     if ("23000".equals(e.getSQLState())) {
-                        // Phân biệt trùng username với trùng khóa chính id
+                        
                         if (existsByUsername(con, user.getUsername(), null)) {
                             return InsertOutcome.DUPLICATE_USERNAME;
                         }
@@ -337,7 +337,7 @@ public class AdminUserDAO {
         }
     }
 
-    /** Cập nhật hồ sơ (full_name, email, address); không cho đổi username hay role. */
+    
     public boolean updateProfile(String id, String expectedRole, String fullName, String email, String address)
             throws SQLException {
         String sql = "UPDATE users SET full_name = ?, email = ?, address = ? "
@@ -353,7 +353,7 @@ public class AdminUserDAO {
         }
     }
 
-    /** Cập nhật mật khẩu đã mã hóa cho tài khoản khớp đúng vai trò của route. */
+    
     public boolean updatePassword(String id, String expectedRole, String encodedPassword) throws SQLException {
         String sql = "UPDATE users SET password = ? WHERE id = ? AND LOWER(TRIM(role)) = ?";
         try (Connection con = DBConnection.getConnection();
@@ -365,10 +365,10 @@ public class AdminUserDAO {
         }
     }
 
-    /**
-     * Khóa (active=false) hoặc Mở khóa (active=true) tài khoản trong 1 JDBC transaction.
-     * Kiểm tra khóa dòng (FOR UPDATE) để ngăn tự khóa chính mình hoặc khóa quản trị viên hoạt động cuối cùng.
-     */
+    
+
+
+
     public StatusChangeOutcome setActiveStatus(String targetId, String expectedRole, boolean active,
                                                String currentAdminId) throws SQLException {
         String normalizedRole = normalizeFixedRole(expectedRole);
@@ -385,7 +385,7 @@ public class AdminUserDAO {
                 int otherActiveAdmins = 0;
 
                 if (ROLE_ADMIN.equals(normalizedRole)) {
-                    // Khóa tất cả dòng admin theo thứ tự id ASC để tránh deadlock và race condition
+                    
                     AdminLockSnapshot snapshot = lockAllAdmins(con, true, targetId);
                     target = snapshot.target;
                     otherActiveAdmins = snapshot.otherActiveAdmins;
@@ -430,13 +430,13 @@ public class AdminUserDAO {
         }
     }
 
-    /**
-     * Xóa vĩnh viễn tài khoản trong 1 JDBC transaction duy nhất:
-     * 1. Khóa dòng (FOR UPDATE), xác minh tồn tại và đúng vai trò của route.
-     * 2. Cấm tự xóa chính mình và yêu cầu confirmUsername khớp chính xác username mục tiêu.
-     * 3. Kiểm tra transactions WHERE id_user = ?; có >= 1 đơn hàng -> rollback & từ chối.
-     * 4. Nếu là admin: bảo đảm còn >= 1 admin hoạt động khác -> mới cho phép DELETE.
-     */
+    
+
+
+
+
+
+
     public HardDeleteOutcome hardDeleteInTransaction(String targetId, String expectedRole,
                                                      String confirmUsername, String currentAdminId)
             throws SQLException {
@@ -451,7 +451,7 @@ public class AdminUserDAO {
                 int otherActiveAdmins = 0;
 
                 if (ROLE_ADMIN.equals(normalizedRole)) {
-                    // Khóa toàn bộ các dòng admin theo id ASC bằng FOR UPDATE để tránh xóa đồng thời admin cuối cùng
+                    
                     AdminLockSnapshot snapshot = lockAllAdmins(con, hasIsActive, targetId);
                     target = snapshot.target;
                     otherActiveAdmins = snapshot.otherActiveAdmins;
@@ -556,7 +556,7 @@ public class AdminUserDAO {
     }
 
     private int countTransactionsForUpdate(Connection con, String userId) throws SQLException {
-        // Locking read (FOR UPDATE) tránh đọc snapshot cũ trong InnoDB REPEATABLE READ khi xóa tài khoản
+        
         String sql = "SELECT COUNT(*) FROM transactions WHERE id_user = ? FOR UPDATE";
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, userId);
@@ -586,7 +586,7 @@ public class AdminUserDAO {
     }
 
     private String generateNextId(Connection con) throws SQLException {
-        // Chỉ xét các mã khớp ^U[0-9]+$ để tìm số lớn nhất rồi cộng 1
+        
         String sql = "SELECT id FROM users WHERE id LIKE 'U%'";
         long maxNumber = 0L;
         try (PreparedStatement ps = con.prepareStatement(sql);
@@ -600,7 +600,7 @@ public class AdminUserDAO {
                             maxNumber = num;
                         }
                     } catch (NumberFormatException ignored) {
-                        // Bỏ qua mã có phần số vượt quá phạm vi long
+                        
                     }
                 }
             }
@@ -703,7 +703,7 @@ public class AdminUserDAO {
         try {
             con.setAutoCommit(prevAutoCommit);
         } catch (SQLException ignored) {
-            // Bỏ qua lỗi khi khôi phục autoCommit ngay trước lúc đóng kết nối
+            
         }
     }
 }

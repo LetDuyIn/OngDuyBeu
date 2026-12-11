@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><c:out value="${title}" /> · Quản trị Ông Duy bếu</title>
     <link rel="icon" type="image/svg+xml" href="${ctx}/assets/img/favicon.svg">
-    <%-- Áp theme trước khi vẽ trang để không bị nháy trắng khi đang chọn chế độ tối --%>
+    
     <script>
         (function(){try{var t=localStorage.getItem('odb_admin_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
     </script>
@@ -146,7 +146,7 @@
     </div>
 </div>
 
-<%-- Toast thông báo (hiện 1 lần rồi xóa khỏi session; hỗ trợ nút Hoàn tác POST + CSRF) --%>
+
 <c:if test="${not empty sessionScope.adminFlash}">
     <c:set var="flash" value="${sessionScope.adminFlash}" />
     <c:set var="toastIcon" value="${flash.type == 'success' ? 'check-circle' : (flash.type == 'error' ? 'alert-circle' : (flash.type == 'warning' ? 'alert-triangle' : 'info'))}" />
@@ -174,7 +174,7 @@
     <c:remove var="adminFlash" scope="session" />
 </c:if>
 
-<%-- Hộp tìm kiếm nhanh toàn cục Ctrl+K --%>
+
 <div class="modal-backdrop cmdk-backdrop" id="cmdk-backdrop" hidden>
     <div class="cmdk" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
         <div class="cmdk__input-wrap">

@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Thông báo "flash" hiển thị dạng Toast 1 lần sau khi redirect (mẫu PRG).
- * type: success | error | warning | info  (whitelist để phòng thủ sâu XSS)
- * Hỗ trợ tùy chọn nút "Hoàn tác" (POST + CSRF) cho thao tác ẩn món hoặc khóa tài khoản.
- */
+
+
+
+
+
 public class AdminFlashMessage implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -37,7 +37,7 @@ public class AdminFlashMessage implements Serializable {
         }
     }
 
-    /** Chỉ cho phép các loại toast/alert hợp lệ để phòng thủ sâu XSS trên class HTML. */
+    
     private static String normalizeType(String raw) {
         if ("success".equals(raw) || "error".equals(raw) || "warning".equals(raw) || "info".equals(raw)) {
             return raw;
@@ -45,7 +45,7 @@ public class AdminFlashMessage implements Serializable {
         return "info";
     }
 
-    /** Chỉ cho phép đường dẫn nội bộ dạng /admin/... cho nút Hoàn tác. */
+    
     private static String sanitizeUndoPath(String path) {
         if (path == null || !path.startsWith("/admin")) {
             return null;

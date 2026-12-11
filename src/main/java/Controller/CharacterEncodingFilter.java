@@ -9,10 +9,10 @@ import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 
-/**
- * Đặt mã hóa UTF-8 cho mọi request/response để tiếng Việt không bị lỗi font.
- * Khai báo trong web.xml (chạy TRƯỚC AdminFilter).
- */
+
+
+
+
 public class CharacterEncodingFilter implements Filter {
 
     private static final String ENCODING = StandardCharsets.UTF_8.name();

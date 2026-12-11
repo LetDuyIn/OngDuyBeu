@@ -13,9 +13,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Xử lý đăng ký tài khoản khách hàng mới (/register).
- */
+
+
+
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 

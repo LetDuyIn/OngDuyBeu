@@ -12,9 +12,9 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Nghiệp vụ tra cứu lịch sử và chi tiết giao dịch cho trang quản trị (chỉ đọc).
- */
+
+
+
 public class AdminTransactionBO {
 
     private static final Pattern DATE_PATTERN = Pattern.compile("^\\d{4}-\\d{2}-\\d{2}$");
@@ -22,7 +22,7 @@ public class AdminTransactionBO {
 
     private final AdminTransactionDAO dao = new AdminTransactionDAO();
 
-    /** Kết quả xử lý xuất CSV giao dịch (gồm nội dung CSV an toàn hoặc lỗi validate ngày). */
+    
     public static class ExportResult {
         private final String csvContent;
         private final String errorMessage;
@@ -53,7 +53,7 @@ public class AdminTransactionBO {
         }
     }
 
-    /** Kết quả xử lý danh sách giao dịch (bao gồm phân trang, lỗi validate lọc ngày và thông tin user đang lọc). */
+    
     public static class TransactionListResult {
 
         private final PageResult<AdminTransactionView> pageResult;
@@ -95,9 +95,9 @@ public class AdminTransactionBO {
         }
     }
 
-    /**
-     * Validate bộ lọc ngày và lấy danh sách giao dịch phân trang (10 dòng/trang).
-     */
+    
+
+
     public TransactionListResult getTransactionList(String rawKeyword, String rawFromDate, String rawToDate,
                                                       String rawUserId, String rawPage) throws SQLException {
         String keyword = trimToNull(rawKeyword);
@@ -109,7 +109,7 @@ public class AdminTransactionBO {
         DateRangeValidation range = validateDateRange(fromStr, toStr);
 
         if (range.errorMessage != null) {
-            // Giữ nguyên dữ liệu người dùng nhập trên giao diện, không chạy truy vấn với khoảng ngày sai
+            
             PageResult<AdminTransactionView> empty = new PageResult<>(1, PageResult.DEFAULT_PAGE_SIZE, 0);
             return new TransactionListResult(empty, range.errorMessage, range.fromInvalid, range.toInvalid, filterUser);
         }
@@ -127,7 +127,7 @@ public class AdminTransactionBO {
         return new TransactionListResult(pageResult, null, false, false, filterUser);
     }
 
-    /** Xuất danh sách giao dịch (tối đa 5000 dòng, chỉ đọc, chống CSV Injection). */
+    
     public ExportResult getTransactionsForExport(String rawKeyword, String rawFromDate, String rawToDate,
                                                  String rawUserId) throws SQLException {
         String keyword = trimToNull(rawKeyword);
@@ -145,11 +145,11 @@ public class AdminTransactionBO {
         return new ExportResult(buildCsvContent(rows), null);
     }
 
-    /**
-     * Chuẩn hóa 1 ô CSV theo RFC 4180 và chống CSV Injection (Formula Injection).
-     * Thêm dấu nháy đơn ' ở đầu nếu giá trị bắt đầu bằng =, +, -, @, \t, \r, \n
-     * hoặc có ký tự không phải khoảng trắng đầu tiên thuộc nhóm kích hoạt công thức (=, +, -, @).
-     */
+    
+
+
+
+
     public static String csvCell(String raw) {
         String value = raw == null ? "" : raw;
         if (!value.isEmpty()) {
@@ -241,7 +241,7 @@ public class AdminTransactionBO {
         return value == null ? "" : value;
     }
 
-    /** Lấy chi tiết một đơn hàng theo mã; trả về null nếu mã rỗng hoặc không tồn tại. */
+    
     public AdminTransactionView getTransactionDetail(String rawId) throws SQLException {
         String id = trimToNull(rawId);
         if (id == null) {

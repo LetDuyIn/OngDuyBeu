@@ -9,9 +9,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Controller trang Thống kê số lượng món đã bán (/admin/statistics, chỉ đọc).
- */
+
+
+
 @WebServlet("/admin/statistics")
 public class AdminStatisticsController extends AdminBaseServlet {
 

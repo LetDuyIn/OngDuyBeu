@@ -211,7 +211,7 @@
         </c:if>
     </div>
 
-    <%-- Ngăn kéo sửa nhanh món ăn (mở khi bấm Sửa nhanh trên menu hành động) --%>
+    
     <div class="drawer-backdrop" id="quick-edit-drawer" hidden>
         <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="qe-title">
             <div class="drawer__head">

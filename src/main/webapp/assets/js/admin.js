@@ -1,7 +1,7 @@
-/* ==========================================================================
-   Ông Duy bếu - JS Quản trị v2 (thuần, gọn, progressive enhancement)
-   Tất cả chức năng cốt lõi vẫn hoạt động khi tắt JS; JS làm trải nghiệm mượt hơn.
-   ========================================================================== */
+
+
+
+
 (function () {
     'use strict';
 
@@ -13,10 +13,10 @@
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
     }
     function writeStorage(key, val) {
-        try { window.localStorage.setItem(key, val); } catch (e) { /* bỏ qua khi trình duyệt chặn */ }
+        try { window.localStorage.setItem(key, val); } catch (e) {  }
     }
 
-    // ---------- 1. Chế độ Sáng / Tối ----------
+    
     var themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
         themeBtn.addEventListener('click', function () {
@@ -28,7 +28,7 @@
         });
     }
 
-    // ---------- 2. Sidebar: thu gọn (desktop) / ngăn kéo (<= 1024px) ----------
+    
     var shell = document.getElementById('app-shell');
     var sidebarToggle = document.getElementById('sidebar-toggle');
     var sidebarBackdrop = document.getElementById('sidebar-backdrop');
@@ -70,7 +70,7 @@
         syncSidebar();
     }
 
-    // ---------- 3. Đóng các menu <details> (.action-menu, .user-menu) khi click ngoài hoặc ESC ----------
+    
     function closeAllDetails(except) {
         var openMenus = document.querySelectorAll('details.action-menu[open], details.user-menu[open]');
         for (var i = 0; i < openMenus.length; i++) {
@@ -93,7 +93,7 @@
         }
     }, true);
 
-    // ---------- 4. Tự động lọc khi đổi dropdown (.js-auto-submit) ----------
+    
     document.addEventListener('change', function (e) {
         var target = e.target;
         if (target && target.classList && target.classList.contains('js-auto-submit') && target.form) {
@@ -101,7 +101,7 @@
         }
     });
 
-    // ---------- 5. Toast: đóng thủ công & tự ẩn ----------
+    
     document.querySelectorAll('.toast').forEach(function (toast) {
         var hasUndo = !!toast.querySelector('.toast__undo');
         var delay = hasUndo ? 9000 : 5000;
@@ -117,7 +117,7 @@
         }
     });
 
-    // ---------- 6. Hộp thoại xác nhận chuẩn (data-confirm) ----------
+    
     function trapFocusModal(backdrop, modal, onClose) {
         var lastFocus = document.activeElement;
         function close() {
@@ -198,7 +198,7 @@
         });
     });
 
-    // ---------- 7. Hộp thoại Xóa vĩnh viễn tài khoản (yêu cầu gõ đúng username) ----------
+    
     document.addEventListener('click', function (e) {
         var trigger = e.target && e.target.closest ? e.target.closest('[data-hard-delete]') : null;
         if (!trigger) { return; }
@@ -251,7 +251,7 @@
         input.focus();
     });
 
-    // ---------- 8. Ngăn kéo Sửa nhanh món ăn (Drawer) ----------
+    
     var drawerBackdrop = document.getElementById('quick-edit-drawer');
     if (drawerBackdrop) {
         var drawerCloseBtns = drawerBackdrop.querySelectorAll('[data-drawer-close]');
@@ -284,7 +284,7 @@
         });
     }
 
-    // ---------- 9. Tạo mật khẩu ngẫu nhiên (trang đổi mật khẩu tài khoản) ----------
+    
     document.addEventListener('click', function (e) {
         var btn = e.target && e.target.closest ? e.target.closest('[data-gen-password]') : null;
         if (!btn) { return; }
@@ -309,7 +309,7 @@
         }
     });
 
-    // ---------- 10. Tìm nhanh toàn cục (Ctrl+K) ----------
+    
     var cmdkBackdrop = document.getElementById('cmdk-backdrop');
     var cmdkInput = document.getElementById('cmdk-input');
     var cmdkResults = document.getElementById('cmdk-results');

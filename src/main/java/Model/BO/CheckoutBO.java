@@ -10,9 +10,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Nghiệp vụ kiểm tra giỏ hàng và thanh toán đơn hàng cho khách hàng.
- */
+
+
+
 public class CheckoutBO {
 
     public static final int MAX_ADDRESS_LEN = 50;
@@ -55,10 +55,10 @@ public class CheckoutBO {
         public String getErrorMessage() { return errorMessage; }
     }
 
-    /**
-     * Đồng bộ lại giá và trạng thái còn bán của từng món trong giỏ từ DB trước khi hiển thị trang thanh toán.
-     * Trả về danh sách tên món đã bị ẩn/ngừng bán để thông báo cho người dùng.
-     */
+    
+
+
+
     public List<String> syncCartWithDatabase(CartBean cart) throws SQLException {
         List<String> removedNames = new ArrayList<>();
         if (cart == null || cart.isEmpty()) {
@@ -76,7 +76,7 @@ public class CheckoutBO {
         return removedNames;
     }
 
-    /** Kiểm tra địa chỉ và thực hiện đặt hàng trong 1 transaction. */
+    
     public CheckoutResult placeOrder(UserBean user, CartBean cart, String rawAddress) throws SQLException {
         if (user == null || user.getId() == null) {
             return CheckoutResult.error("Vui lòng đăng nhập để thanh toán.");

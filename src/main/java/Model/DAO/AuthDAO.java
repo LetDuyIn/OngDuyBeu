@@ -6,14 +6,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * DAO phục vụ xác thực đăng nhập/đăng ký (bảng users).
- */
+
+
+
 public class AuthDAO {
 
     private final AdminUserDAO adminUserDAO = new AdminUserDAO();
 
-    /** Tìm tài khoản theo username để kiểm tra đăng nhập (có đọc password để BO đối chiếu). */
+    
     public UserBean findByUsernameForLogin(String username) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             boolean hasIsActive = AdminSchemaSupport.hasUsersIsActiveColumn(con);

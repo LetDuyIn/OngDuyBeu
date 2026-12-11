@@ -2,10 +2,10 @@ package Model.BEAN;
 
 import java.io.Serializable;
 
-/**
- * Bean hiển thị từng dòng món trong chi tiết đơn hàng (kết hợp transactions_contents và products).
- * Đơn giá và thành tiền luôn tính theo unit_price_at_time tại thời điểm đặt, KHÔNG dùng products.price.
- */
+
+
+
+
 public class AdminTransactionItemView implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -21,7 +21,7 @@ public class AdminTransactionItemView implements Serializable {
     public AdminTransactionItemView() {
     }
 
-    /** Thành tiền dòng món (dùng long để tránh tràn số int khi số lượng lớn). */
+    
     public long getLineTotal() {
         return (long) quantity * unitPriceAtTime;
     }

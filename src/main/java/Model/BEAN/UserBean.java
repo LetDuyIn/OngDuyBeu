@@ -3,11 +3,11 @@ package Model.BEAN;
 import java.io.Serializable;
 import java.util.Locale;
 
-/**
- * Bean khớp bảng users (kèm cờ active ứng với cột migration is_active, mặc định true).
- * Lưu ý: phần admin KHÔNG BAO GIỜ đọc/hiển thị cột password (field này để các bạn làm đăng nhập dùng).
- * Sau khi đăng nhập, session phải có attribute "user" kiểu UserBean (nhớ setPassword(null)).
- */
+
+
+
+
+
 public class UserBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -48,12 +48,12 @@ public class UserBean implements Serializable {
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
 
-    /** true nếu role là "admin" (không phân biệt hoa thường). Dùng trong EL: ${user.admin} */
+    
     public boolean isAdmin() {
         return role != null && "admin".equalsIgnoreCase(role.trim());
     }
 
-    /** Trả về 1-2 chữ cái đầu từ họ tên (hoặc username) để hiển thị avatar gọn trên giao diện v2. */
+    
     public String getInitials() {
         String source = (fullName != null && !fullName.trim().isEmpty())
                 ? fullName.trim()

@@ -3,10 +3,10 @@ package Model.BEAN;
 import java.io.Serializable;
 import java.sql.Date;
 
-/**
- * Bean khớp bảng transactions (mỗi dòng là 1 đơn hàng).
- * createdAt dùng java.sql.Date (cột DATE, không có giờ) để JSTL fmt:formatDate định dạng được.
- */
+
+
+
+
 public class TransactionBean implements Serializable {
 
     private static final long serialVersionUID = 1L;

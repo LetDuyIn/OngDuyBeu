@@ -10,10 +10,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * DAO quản lý món ăn (bảng products) cho khu vực admin.
- * Quy tắc: KHÔNG bao giờ DELETE FROM products; xóa mềm dùng is_available = 0, khôi phục dùng is_available = 1.
- */
+
+
+
+
 public class AdminProductDAO {
 
     private static final Pattern AUTO_ID_PATTERN = Pattern.compile("^P[0-9]+$");
@@ -30,10 +30,10 @@ public class AdminProductDAO {
     private static final String RESTORE_SQL =
             "UPDATE products SET is_available = 1 WHERE id = ?";
 
-    /** Đếm tổng số món theo từng trạng thái (Tất cả / Đang bán / Đã ẩn) theo từ khóa và loại hiện tại. */
+    
     public int[] countByStatus(String keyword, String category) throws SQLException {
         List<Object> params = new ArrayList<>();
-        // Không truyền status để luôn tính đủ cả 3 chip đếm theo keyword + category
+        
         String whereClause = buildWhereClause(keyword, category, null, params);
         String sql = "SELECT COUNT(*), "
                 + "COALESCE(SUM(CASE WHEN is_available = 1 THEN 1 ELSE 0 END), 0), "
@@ -52,7 +52,7 @@ public class AdminProductDAO {
         }
     }
 
-    /** Đếm tổng số món khớp điều kiện lọc để phục vụ phân trang. */
+    
     public int countProducts(String keyword, String category, String status) throws SQLException {
         List<Object> params = new ArrayList<>();
         String whereClause = buildWhereClause(keyword, category, status, params);
@@ -67,7 +67,7 @@ public class AdminProductDAO {
         }
     }
 
-    /** Lấy danh sách món theo trang (gồm cả món đang bán và món đã ẩn). */
+    
     public List<ProductBean> findProducts(String keyword, String category, String status, int offset, int limit)
             throws SQLException {
         List<Object> params = new ArrayList<>();
@@ -91,7 +91,7 @@ public class AdminProductDAO {
         return list;
     }
 
-    /** Lấy danh sách loại món (DISTINCT categories) để đổ dropdown lọc và gợi ý trên form. */
+    
     public List<String> findAllCategories() throws SQLException {
         String sql = "SELECT DISTINCT categories FROM products "
                 + "WHERE categories IS NOT NULL AND categories <> '' "
@@ -107,7 +107,7 @@ public class AdminProductDAO {
         return categories;
     }
 
-    /** Tìm một món ăn theo mã id (không phân biệt đang bán hay đã ẩn). */
+    
     public ProductBean findById(String id) throws SQLException {
         String sql = "SELECT id, name, price, categories, img_url, is_available FROM products WHERE id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -119,10 +119,10 @@ public class AdminProductDAO {
         }
     }
 
-    /**
-     * Thêm món mới với mã tự sinh dạng P007, P010...
-     * Nếu trùng khóa chính do ghi đồng thời (SQLState 23000) sẽ thử lại, sau đó fallback sang mã ngẫu nhiên ngắn.
-     */
+    
+
+
+
     public void insert(ProductBean product) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             for (int attempt = 1; attempt <= MAX_INSERT_ATTEMPTS; attempt++) {
@@ -147,7 +147,7 @@ public class AdminProductDAO {
         }
     }
 
-    /** Cập nhật thông tin món ăn (giữ nguyên mã id). */
+    
     public boolean update(ProductBean product) throws SQLException {
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(UPDATE_SQL)) {
@@ -161,7 +161,7 @@ public class AdminProductDAO {
         }
     }
 
-    /** Xóa mềm món ăn: đặt is_available = 0. */
+    
     public boolean hideProduct(String id) throws SQLException {
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(HIDE_SQL)) {
@@ -170,7 +170,7 @@ public class AdminProductDAO {
         }
     }
 
-    /** Khôi phục món ăn đã ẩn: đặt is_available = 1. */
+    
     public boolean restoreProduct(String id) throws SQLException {
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(RESTORE_SQL)) {
@@ -180,7 +180,7 @@ public class AdminProductDAO {
     }
 
     private String generateNextId(Connection con) throws SQLException {
-        // Chỉ xét các mã khớp ^P[0-9]+$ để tìm số lớn nhất rồi cộng 1
+        
         String sql = "SELECT id FROM products WHERE id LIKE 'P%'";
         long maxNumber = 0L;
         try (PreparedStatement ps = con.prepareStatement(sql);
@@ -194,7 +194,7 @@ public class AdminProductDAO {
                             maxNumber = num;
                         }
                     } catch (NumberFormatException ignored) {
-                        // Bỏ qua mã có phần số vượt quá phạm vi long
+                        
                     }
                 }
             }
