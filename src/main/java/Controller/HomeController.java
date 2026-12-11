@@ -1,8 +1,10 @@
 package Controller;
 
+import Model.BEAN.ClientOrderView;
 import Model.BEAN.ProductBean;
 import Model.BEAN.UserBean;
 import Model.DAO.ClientProductDAO;
+import Model.DAO.ClientTransactionDAO;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Collections;
@@ -18,7 +20,7 @@ import javax.servlet.http.HttpSession;
 
 /**
  * Controller trang chủ (/home, /index): giữ khung layout chung và nạp từng
- * trang chức năng con (menu, login, register, orders) vào vùng .main-display.
+ * trang chức năng con (menu, login, register, orders, account, checkout) vào vùng .main-display.
  */
 @WebServlet(urlPatterns = {"/home", "/index"})
 public class HomeController extends HttpServlet {
@@ -28,13 +30,17 @@ public class HomeController extends HttpServlet {
     private static final String CLIENT_INDEX_VIEW = "/View/client/index.jsp";
 
     private final ClientProductDAO productDAO = new ClientProductDAO();
+    private final ClientTransactionDAO transactionDAO = new ClientTransactionDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         String page = normalizePage(req.getParameter("page"));
         HttpSession session = req.getSession(false);
-        boolean loggedIn = session != null && session.getAttribute(AdminFilter.SESSION_USER) instanceof UserBean;
+        UserBean currentUser = (session != null && session.getAttribute(AdminFilter.SESSION_USER) instanceof UserBean)
+                ? (UserBean) session.getAttribute(AdminFilter.SESSION_USER)
+                : null;
+        boolean loggedIn = currentUser != null;
 
         if (("login".equals(page) || "register".equals(page)) && loggedIn) {
             resp.sendRedirect(req.getContextPath() + "/home");
@@ -45,14 +51,49 @@ public class HomeController extends HttpServlet {
             return;
         }
 
+        if (session != null) {
+            consumeFlash(session, req);
+            req.setAttribute("csrfToken", AdminCsrfUtil.getToken(session));
+        }
+
+        if ("1".equals(req.getParameter("accountDeleted"))) {
+            req.setAttribute("flashSuccess", "Tài khoản của bạn đã được xóa vĩnh viễn.");
+        }
+
         req.setAttribute("page", page);
         req.setAttribute("pageTitle", resolveTitle(page));
 
         if ("menu".equals(page)) {
             loadMenuData(req);
+        } else if ("orders".equals(page)) {
+            loadOrdersData(req, currentUser);
         }
 
         req.getRequestDispatcher(CLIENT_INDEX_VIEW).forward(req, resp);
+    }
+
+    private void consumeFlash(HttpSession session, HttpServletRequest req) {
+        Object ok = session.getAttribute(CartController.FLASH_SUCCESS);
+        if (ok != null) {
+            req.setAttribute("flashSuccess", ok.toString());
+            session.removeAttribute(CartController.FLASH_SUCCESS);
+        }
+        Object err = session.getAttribute(CartController.FLASH_ERROR);
+        if (err != null) {
+            req.setAttribute("flashError", err.toString());
+            session.removeAttribute(CartController.FLASH_ERROR);
+        }
+    }
+
+    private void loadOrdersData(HttpServletRequest req, UserBean user) {
+        try {
+            List<ClientOrderView> orders = transactionDAO.findOrdersByUserId(user.getId());
+            req.setAttribute("orders", orders);
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Không tải được lịch sử đơn hàng của người dùng " + user.getId(), e);
+            req.setAttribute("orders", Collections.emptyList());
+            req.setAttribute("ordersError", "Không thể tải lịch sử đơn hàng lúc này. Vui lòng thử lại.");
+        }
     }
 
     private void loadMenuData(HttpServletRequest req) {

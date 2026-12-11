@@ -32,6 +32,7 @@
                     <c:if test="${sessionScope.user.admin}">
                         <span class="role-badge">Admin</span>
                     </c:if>
+                    <a class="btn btn--secondary" href="${ctx}/account">Tài khoản</a>
                     <a class="btn btn--secondary" href="${ctx}/logout">Đăng xuất</a>
                 </c:when>
                 <c:otherwise>
@@ -49,6 +50,13 @@
 
         <c:if test="${not empty sessionScope.user}">
             <a class="nav-btn ${page == 'orders' ? 'is-active' : ''}" href="${ctx}/home?page=orders">Đơn hàng của tôi</a>
+            <a class="nav-btn ${page == 'account' ? 'is-active' : ''}" href="${ctx}/account">Tài khoản</a>
+        </c:if>
+
+        <c:if test="${not empty sessionScope.cart and not sessionScope.cart.empty}">
+            <a class="nav-btn ${page == 'checkout' ? 'is-active' : ''}" href="${ctx}/checkout">
+                Giỏ hàng (${sessionScope.cart.totalQuantity})
+            </a>
         </c:if>
 
         <c:if test="${not empty sessionScope.user and sessionScope.user.admin}">
@@ -57,6 +65,13 @@
     </nav>
 
     <main class="main-display">
+        <c:if test="${not empty flashSuccess}">
+            <div class="alert alert--success" role="status"><c:out value="${flashSuccess}" /></div>
+        </c:if>
+        <c:if test="${not empty flashError}">
+            <div class="alert alert--error" role="alert"><c:out value="${flashError}" /></div>
+        </c:if>
+
         <c:choose>
             <c:when test="${page == 'login'}">
                 <jsp:include page="/View/client/login.jsp" />
@@ -66,6 +81,12 @@
             </c:when>
             <c:when test="${page == 'orders'}">
                 <jsp:include page="/View/client/orders.jsp" />
+            </c:when>
+            <c:when test="${page == 'checkout'}">
+                <jsp:include page="/View/client/checkout.jsp" />
+            </c:when>
+            <c:when test="${page == 'account'}">
+                <jsp:include page="/View/client/account.jsp" />
             </c:when>
             <c:otherwise>
                 <jsp:include page="/View/client/menu.jsp" />

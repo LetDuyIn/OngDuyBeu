@@ -55,6 +55,32 @@ public class ClientProductDAO {
         return products;
     }
 
+    /** Lấy chi tiết một món ăn đang bán theo id; trả về null nếu không tồn tại hoặc đã ẩn. */
+    public ProductBean findAvailableById(String id) throws SQLException {
+        if (id == null || id.trim().isEmpty()) {
+            return null;
+        }
+        String sql = "SELECT id, name, price, categories, img_url, is_available "
+                + "FROM products WHERE id = ? AND is_available = 1 LIMIT 1";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, id.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                ProductBean product = new ProductBean();
+                product.setId(rs.getString("id"));
+                product.setName(rs.getString("name"));
+                product.setPrice(rs.getInt("price"));
+                product.setCategories(rs.getString("categories"));
+                product.setImgUrl(rs.getString("img_url"));
+                product.setAvailable(rs.getInt("is_available") == 1);
+                return product;
+            }
+        }
+    }
+
     /** Lấy danh sách loại món ăn hiện có món đang bán để hiển thị bộ lọc. */
     public List<String> findAvailableCategories() throws SQLException {
         String sql = "SELECT DISTINCT categories FROM products "

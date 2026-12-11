@@ -52,10 +52,15 @@
                                 <div class="product-card__price">
                                     <fmt:formatNumber value="${p.price}" pattern="#,##0" />&nbsp;₫
                                 </div>
-                                <button type="button" class="btn btn--primary" disabled
-                                        title="Sẽ nối vào CartController ở bước tiếp theo">
-                                    Thêm vào giỏ
-                                </button>
+                                <form method="post" action="${ctx}/cart" style="margin-top: 6px;">
+                                    <input type="hidden" name="action" value="add" />
+                                    <input type="hidden" name="productId" value="${fn:escapeXml(p.id)}" />
+                                    <input type="hidden" name="q" value="${fn:escapeXml(q)}" />
+                                    <input type="hidden" name="category" value="${fn:escapeXml(category)}" />
+                                    <button type="submit" class="btn btn--primary" style="width: 100%;">
+                                        Thêm vào giỏ
+                                    </button>
+                                </form>
                             </div>
                         </article>
                     </c:forEach>
@@ -64,15 +69,81 @@
         </c:choose>
     </section>
 
-    <aside class="panel cart-panel" aria-label="Giỏ hàng">
-        <h2 class="cart-panel__title">Giỏ hàng</h2>
-        <p class="cart-empty">Chưa có món nào trong giỏ. (Sẽ kết nối CartController &amp; Thanh toán ở bước tiếp theo.)</p>
-        <div class="cart-total">
-            <span>Tổng tiền:</span>
-            <span>0&nbsp;₫</span>
-        </div>
-        <button type="button" class="btn btn--primary" style="width: 100%; margin-top: 12px;" disabled>
-            Thanh toán
-        </button>
+    <aside class="panel cart-panel" id="cart-panel" aria-label="Giỏ hàng">
+        <h2 class="cart-panel__title">
+            Giỏ hàng
+            <c:if test="${not empty sessionScope.cart and not sessionScope.cart.empty}">
+                <span class="cart-badge">${sessionScope.cart.totalQuantity}</span>
+            </c:if>
+        </h2>
+
+        <c:choose>
+            <c:when test="${empty sessionScope.cart or sessionScope.cart.empty}">
+                <p class="cart-empty">Chưa có món nào trong giỏ. Hãy chọn món bên thực đơn!</p>
+                <div class="cart-total">
+                    <span>Tổng tiền:</span>
+                    <span>0&nbsp;₫</span>
+                </div>
+                <button type="button" class="btn btn--primary" style="width: 100%; margin-top: 12px;" disabled>
+                    Thanh toán
+                </button>
+            </c:when>
+            <c:otherwise>
+                <ul class="cart-list">
+                    <c:forEach var="item" items="${sessionScope.cart.items}">
+                        <li class="cart-item">
+                            <div class="cart-item__info">
+                                <div class="cart-item__name"><c:out value="${item.productName}" /></div>
+                                <div class="cart-item__meta">
+                                    <fmt:formatNumber value="${item.unitPrice}" pattern="#,##0" />&nbsp;₫ &times; ${item.quantity}
+                                    = <strong><fmt:formatNumber value="${item.subtotal}" pattern="#,##0" />&nbsp;₫</strong>
+                                </div>
+                            </div>
+                            <div class="cart-item__actions">
+                                <form method="post" action="${ctx}/cart" class="inline-form">
+                                    <input type="hidden" name="action" value="dec" />
+                                    <input type="hidden" name="productId" value="${fn:escapeXml(item.productId)}" />
+                                    <input type="hidden" name="q" value="${fn:escapeXml(q)}" />
+                                    <input type="hidden" name="category" value="${fn:escapeXml(category)}" />
+                                    <button type="submit" class="btn btn--xs" title="Giảm số lượng">&minus;</button>
+                                </form>
+                                <span class="cart-item__qty">${item.quantity}</span>
+                                <form method="post" action="${ctx}/cart" class="inline-form">
+                                    <input type="hidden" name="action" value="inc" />
+                                    <input type="hidden" name="productId" value="${fn:escapeXml(item.productId)}" />
+                                    <input type="hidden" name="q" value="${fn:escapeXml(q)}" />
+                                    <input type="hidden" name="category" value="${fn:escapeXml(category)}" />
+                                    <button type="submit" class="btn btn--xs" title="Tăng số lượng">+</button>
+                                </form>
+                                <form method="post" action="${ctx}/cart" class="inline-form">
+                                    <input type="hidden" name="action" value="remove" />
+                                    <input type="hidden" name="productId" value="${fn:escapeXml(item.productId)}" />
+                                    <input type="hidden" name="q" value="${fn:escapeXml(q)}" />
+                                    <input type="hidden" name="category" value="${fn:escapeXml(category)}" />
+                                    <button type="submit" class="btn btn--xs btn--danger-ghost" title="Xóa món">&times;</button>
+                                </form>
+                            </div>
+                        </li>
+                    </c:forEach>
+                </ul>
+
+                <div class="cart-total">
+                    <span>Tổng cộng (${sessionScope.cart.totalQuantity} món):</span>
+                    <span class="cart-total__amount">
+                        <fmt:formatNumber value="${sessionScope.cart.totalAmount}" pattern="#,##0" />&nbsp;₫
+                    </span>
+                </div>
+
+                <div class="cart-footer-actions">
+                    <a class="btn btn--primary" style="flex: 1;" href="${ctx}/checkout">Thanh toán</a>
+                    <form method="post" action="${ctx}/cart" class="inline-form">
+                        <input type="hidden" name="action" value="clear" />
+                        <input type="hidden" name="q" value="${fn:escapeXml(q)}" />
+                        <input type="hidden" name="category" value="${fn:escapeXml(category)}" />
+                        <button type="submit" class="btn btn--secondary" title="Xóa toàn bộ giỏ hàng">Xóa giỏ</button>
+                    </form>
+                </div>
+            </c:otherwise>
+        </c:choose>
     </aside>
 </div>
